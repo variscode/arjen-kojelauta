@@ -3,32 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oma Arjen Kojelauta</title>
+    <title>Oma Kojelauta</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         sand: {
-                            50: '#faf9f6',
-                            100: '#f3f1ec',
-                            200: '#e6e2d8',
+                            50: '#f8f7f4',
+                            100: '#f1efe9',
+                            200: '#e5e1d8',
                         },
                         sage: {
-                            50: '#f4f7f5',
-                            100: '#e3ebe6',
-                            500: '#5c7c6a',
-                            600: '#496455',
-                            700: '#3b5145',
+                            50: '#f2f7f4',
+                            100: '#e0ece5',
+                            500: '#4f7763',
+                            600: '#3f6250',
+                            700: '#324e40',
                         }
                     }
                 }
@@ -44,66 +46,83 @@
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: rgba(148, 163, 184, 0.45);
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: rgba(148, 163, 184, 0.7);
         }
-        .card-shadow {
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.02);
+        .bento-card {
+            box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.04), 0 1px 2px 0 rgba(15, 23, 42, 0.02);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+        .dark .bento-card {
+            box-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.35);
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .animate-fade-in {
-            animation: fadeIn 0.2s ease-out forwards;
+            animation: fadeSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
-<body class="bg-sand-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-sage-100 selection:text-sage-700">
+<body class="bg-sand-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-sage-100 selection:text-sage-700 dark:selection:bg-sage-700 dark:selection:text-white">
 
     <!-- YLÄPALKKI -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <header class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 sticky top-0 z-30 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- Vasen puoli: Tervehdys & Päivämäärä -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-500 to-sage-700 text-white flex items-center justify-center shadow-sm shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Oma Arjen Kojelauta</h1>
-                    <p id="current-date-display" class="text-xs text-slate-500 capitalize">Päivitetään...</p>
+                    <div class="flex items-center gap-2">
+                        <h1 id="greeting-title" class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            Päivää!
+                        </h1>
+                        <span class="hidden sm:inline-block text-xs font-medium text-sage-700 dark:text-emerald-300 bg-sage-50 dark:bg-emerald-950/60 border border-sage-200/70 dark:border-emerald-800/60 px-2 py-0.5 rounded-full">
+                            Oma Kojelauta
+                        </span>
+                    </div>
+                    <p id="current-date-display" class="text-xs text-slate-500 dark:text-slate-400 capitalize">Päivitetään...</p>
                 </div>
             </div>
 
-            <!-- Pikanapit ja kello yläpalkissa -->
+            <!-- Oikea puoli: Kello, Ostoslista, Teema & Asetukset -->
             <div class="flex items-center gap-2">
-                <span id="live-clock" class="text-sm font-bold text-slate-700 bg-slate-100 px-3 py-2 rounded-xl tabular-nums">
-                    --:--
-                </span>
+                <!-- Reaaliaikainen kello -->
+                <div class="flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 px-3 py-2 rounded-xl tabular-nums">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="live-clock">--:--</span>
+                </div>
 
                 <!-- Ostoslista-painike laskurilla -->
-                <button type="button" onclick="openShoppingListModal()" class="relative inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 px-3 py-2 rounded-xl transition-colors cursor-pointer" title="Avaa ostoslista">
-                    <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button type="button" onclick="openShoppingListModal()" class="relative inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-amber-500/30 px-3 py-2 rounded-xl transition-all cursor-pointer" title="Avaa ostoslista">
+                    <svg class="w-4 h-4 text-amber-700 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     <span class="hidden sm:inline">Ostoslista</span>
                     <span id="shopping-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-amber-600 text-white tabular-nums">0</span>
                 </button>
 
-                <!-- Uusi resepti -->
-                <button type="button" onclick="openAddRecipeModal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200/80 px-3 py-2 rounded-xl transition-colors cursor-pointer" title="Lisää oma resepti">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                <!-- Teeman vaihto (Vaalea / Tumma) -->
+                <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 border border-slate-200/70 dark:border-slate-700/70 transition-all cursor-pointer" title="Vaihda teemaa (Vaalea / Tumma)">
+                    <!-- Aurinko (näkyy tummassa tilassa) -->
+                    <svg id="theme-icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
-                    <span class="hidden md:inline">Uusi resepti</span>
+                    <!-- Kuu (näkyy vaaleassa tilassa) -->
+                    <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
                 </button>
 
                 <!-- Asetukset & Varmuuskopio -->
-                <button type="button" onclick="openSettingsModal()" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/70 transition-colors cursor-pointer" title="Asetukset ja varmuuskopio">
+                <button type="button" onclick="openSettingsModal()" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 border border-slate-200/70 dark:border-slate-700/70 transition-all cursor-pointer" title="Asetukset ja varmuuskopiointi">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -113,84 +132,85 @@
         </div>
     </header>
 
-    <!-- PÄÄSISÄLTÖ -->
+    <!-- PÄÄSISÄLTÖ (Bento-ruudukko) -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <!-- Ilmoitukset (Toast) -->
+        <!-- Toast-ilmoitukset -->
         <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-        <!-- Kaksipalstainen pääasettelu -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- VASEN SARAKE (5/12): Lauttasaaren sää, HSL-lähdöt, Rahatilanne -->
+            <!-- VASEN SARAKE (5/12): Lauttasaaren sää & Oma rahatilanne -->
             <div class="lg:col-span-5 flex flex-col gap-6">
 
                 <!-- 1. LAUTTASAAREN SÄÄ -->
-                <section aria-labelledby="weather-heading" class="bg-gradient-to-br from-sky-50 via-white to-blue-50/70 rounded-2xl border border-sky-100 p-5 sm:p-6 card-shadow">
+                <section aria-labelledby="weather-heading" class="bg-gradient-to-br from-sky-50 via-white to-blue-50/80 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40 rounded-3xl border border-sky-200/70 dark:border-slate-800 p-5 sm:p-6 bento-card transition-colors">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-100 text-sky-600">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
                             </span>
                             <div>
-                                <h2 id="weather-heading" class="text-base font-bold text-slate-900">Lauttasaari, Helsinki</h2>
-                                <p id="weather-source-label" class="text-xs text-slate-500">Sää tänään &bull; Open-Meteo</p>
+                                <h2 id="weather-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">Lauttasaari, Helsinki</h2>
+                                <p id="weather-source-label" class="text-xs text-slate-500 dark:text-slate-400">Sää tänään &bull; Open-Meteo</p>
                             </div>
                         </div>
-                        <button type="button" onclick="fetchWeather(true)" title="Päivitä sää" class="p-2 rounded-xl text-slate-500 hover:text-sky-600 hover:bg-sky-100/70 transition-colors cursor-pointer">
+                        <button type="button" onclick="fetchWeather(true)" title="Päivitä sää" class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-sky-100/70 dark:hover:bg-slate-800 transition-colors cursor-pointer">
                             <svg id="weather-refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
                         </button>
                     </div>
 
+                    <!-- Nykyinen sää -->
                     <div id="weather-content" class="flex items-center justify-between gap-4 py-1">
                         <div class="animate-pulse flex items-center gap-4 w-full">
-                            <div class="w-16 h-16 bg-sky-100 rounded-2xl"></div>
+                            <div class="w-16 h-16 bg-sky-100 dark:bg-slate-800 rounded-2xl"></div>
                             <div class="flex-1 space-y-2">
-                                <div class="h-7 bg-sky-100 rounded w-28"></div>
-                                <div class="h-4 bg-slate-100 rounded w-40"></div>
+                                <div class="h-7 bg-sky-100 dark:bg-slate-800 rounded w-28"></div>
+                                <div class="h-4 bg-slate-100 dark:bg-slate-800 rounded w-40"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Yksityiskohtaiset sääruudut (2x3) -->
-                    <div class="mt-4 pt-3.5 border-t border-sky-100/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-left">
-                        <div class="bg-white/90 border border-sky-100/70 rounded-xl p-2.5">
+                    <div class="mt-4 pt-4 border-t border-sky-100/90 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-2 text-left">
+                        <div class="bg-white/90 dark:bg-slate-800/75 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2.5">
                             <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Ylin / Alin</span>
-                            <span id="weather-minmax" class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">--° / --°</span>
+                            <span id="weather-minmax" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 tabular-nums">--° / --°</span>
                         </div>
-                        <div class="bg-white/90 border border-sky-100/70 rounded-xl p-2.5">
+                        <div class="bg-white/90 dark:bg-slate-800/75 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2.5">
                             <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Tuuli &amp; puuskat</span>
-                            <span id="weather-wind" class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">-- m/s</span>
-                            <span id="weather-wind-dir" class="block text-[10px] text-slate-500 truncate">--</span>
+                            <span id="weather-wind" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 tabular-nums">-- m/s</span>
+                            <span id="weather-wind-dir" class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">--</span>
                         </div>
-                        <div class="bg-white/90 border border-sky-100/70 rounded-xl p-2.5">
+                        <div class="bg-white/90 dark:bg-slate-800/75 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2.5">
                             <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Sade &amp; tod.näk.</span>
-                            <span id="weather-precip" class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">-- %</span>
-                            <span id="weather-precip-mm" class="block text-[10px] text-slate-500">Nyt 0,0 mm</span>
+                            <span id="weather-precip" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 tabular-nums">-- %</span>
+                            <span id="weather-precip-mm" class="block text-[10px] text-slate-500 dark:text-slate-400">Nyt 0,0 mm</span>
                         </div>
-                        <div class="bg-white/90 border border-sky-100/70 rounded-xl p-2.5">
-                            <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Ilmankosteus</span>
-                            <span id="weather-humidity" class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">-- %</span>
+                        <div class="bg-white/90 dark:bg-slate-800/75 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2.5">
+                            <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Kosteus &amp; pilvet</span>
+                            <span id="weather-humidity-clouds" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 tabular-nums">-- % / -- %</span>
                         </div>
-                        <div class="bg-white/90 border border-sky-100/70 rounded-xl p-2.5">
-                            <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Pilvisyys</span>
-                            <span id="weather-clouds" class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">-- %</span>
+                        <div class="bg-white/90 dark:bg-slate-800/75 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2.5">
+                            <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">UV-indeksi</span>
+                            <span id="weather-uv" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 tabular-nums">--</span>
+                            <span id="weather-uv-label" class="block text-[10px] text-slate-500 dark:text-slate-400">--</span>
                         </div>
-                        <div class="bg-white/90 border border-sky-100/70 rounded-xl p-2.5">
+                        <div class="bg-white/90 dark:bg-slate-800/75 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2.5">
                             <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Aurinko</span>
-                            <span id="weather-sun" class="text-xs font-bold text-slate-800 tabular-nums">--:-- / --:--</span>
-                            <span class="block text-[10px] text-slate-500">Nousu / Lasku</span>
+                            <span id="weather-sun" class="text-xs font-bold text-slate-800 dark:text-slate-100 tabular-nums">--:-- / --:--</span>
+                            <span class="block text-[10px] text-slate-500 dark:text-slate-400">Nousu / Lasku</span>
                         </div>
                     </div>
 
                     <!-- Seuraavat 8 tuntia -->
-                    <div class="mt-3.5 pt-3 border-t border-sky-100/80">
+                    <div class="mt-4 pt-3.5 border-t border-sky-100/90 dark:border-slate-800">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Seuraavat 8 tuntia</span>
+                            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Seuraavat 8 tuntia</span>
                             <span id="weather-updated" class="text-[11px] text-slate-400">Päivitetään...</span>
                         </div>
                         <div id="weather-hourly-strip" class="flex gap-2 overflow-x-auto pb-1">
@@ -198,161 +218,116 @@
                     </div>
                 </section>
 
-                <!-- 2. KORJATUT HSL-LÄHDÖT (H1028, H1058 & Lauttasaaren metroasema) -->
-                <section aria-labelledby="hsl-heading" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow">
-                    <div class="flex items-center justify-between gap-2 mb-3.5">
-                        <div class="flex items-center gap-2.5">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#007ac9] text-white font-extrabold text-xs shadow-sm tracking-tight">
-                                HSL
-                            </span>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h2 id="hsl-heading" class="text-base font-bold text-slate-900">Seuraavat lähdöt</h2>
-                                    <span id="hsl-mode-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">
-                                        Aikatauluarvio
-                                    </span>
-                                </div>
-                                <p id="hsl-stop-subtitle" class="text-xs text-slate-500">Lauttasaari (M) &bull; H1028 &rarr; Keskusta / Eira</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-1">
-                            <button type="button" onclick="openSettingsModal()" title="Digitransit API-avain" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                                </svg>
-                            </button>
-                            <button type="button" onclick="fetchHslDepartures(true)" title="Päivitä lähdöt" class="p-2 rounded-xl text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition-colors cursor-pointer">
-                                <svg id="hsl-refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Pysäkkivälilehdet: H1028 | H1058 | Metroasema -->
-                    <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mb-3">
-                        <button type="button" onclick="selectHslTab('H1028')" data-hsl-tab="H1028" class="hsl-tab-btn py-2 px-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
-                            🚌 H1028
-                        </button>
-                        <button type="button" onclick="selectHslTab('H1058')" data-hsl-tab="H1058" class="hsl-tab-btn py-2 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-                            🚌 H1058
-                        </button>
-                        <button type="button" onclick="selectHslTab('METRO')" data-hsl-tab="METRO" class="hsl-tab-btn py-2 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-                            🚇 Metroasema
-                        </button>
-                    </div>
-
-                    <!-- Metron suuntasuodatin (näkyy vain Metroasema-välilehdellä) -->
-                    <div id="metro-direction-bar" class="hidden flex items-center gap-1.5 mb-3">
-                        <button type="button" onclick="selectMetroDirection('ALL')" data-metro-dir="ALL" class="metro-dir-btn flex-1 py-1.5 px-2 text-[11px] font-semibold rounded-lg bg-orange-500 text-white transition-colors cursor-pointer">
-                            Kaikki suunnat
-                        </button>
-                        <button type="button" onclick="selectMetroDirection('EAST')" data-metro-dir="EAST" class="metro-dir-btn flex-1 py-1.5 px-2 text-[11px] font-semibold rounded-lg bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors cursor-pointer">
-                            &rarr; Itään (Keskusta)
-                        </button>
-                        <button type="button" onclick="selectMetroDirection('WEST')" data-metro-dir="WEST" class="metro-dir-btn flex-1 py-1.5 px-2 text-[11px] font-semibold rounded-lg bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors cursor-pointer">
-                            &larr; Länteen (Espoo)
-                        </button>
-                    </div>
-
-                    <!-- Lähtölista -->
-                    <div id="hsl-departures-list" class="space-y-2">
-                    </div>
-                </section>
-
-                <!-- 3. OMA RAHATILANNE -->
-                <section aria-labelledby="finance-heading" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow">
+                <!-- 2. OMA RAHATILANNE -->
+                <section aria-labelledby="finance-heading" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 bento-card transition-colors">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                                 </svg>
                             </span>
                             <div>
-                                <h2 id="finance-heading" class="text-base font-bold text-slate-900">Oma rahatilanne</h2>
-                                <p class="text-xs text-slate-500">Napauta tiliä kirjataksesi tulon tai menon</p>
+                                <h2 id="finance-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">Oma rahatilanne</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Napauta tiliä kirjataksesi tulon tai menon</p>
                             </div>
                         </div>
                         <div class="text-right">
                             <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Yhteensä</span>
-                            <span id="total-balance" class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">0,00 €</span>
+                            <span id="total-balance" class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">0,00 €</span>
                         </div>
                     </div>
 
-                    <!-- Tilien kortit (klikkaa korttia tai Muokkaa-nappia) -->
+                    <!-- Tilien kortit -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
                         <!-- Käyttötili -->
-                        <div onclick="openBalanceModal('kayttotili')" class="group cursor-pointer bg-slate-50 hover:bg-emerald-50/40 border border-slate-200/80 hover:border-emerald-300 rounded-xl p-3.5 transition-all flex flex-col justify-between">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                        <div onclick="openBalanceModal('kayttotili')" class="group cursor-pointer bg-slate-50/90 hover:bg-emerald-50/60 dark:bg-slate-800/70 dark:hover:bg-emerald-950/30 border border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 rounded-2xl p-4 transition-all flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                     Käyttötili
                                 </span>
-                                <span class="text-xs font-semibold text-emerald-700 bg-emerald-100/80 group-hover:bg-emerald-200/80 px-2.5 py-1 rounded-lg transition-colors">
+                                <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-500/20 group-hover:bg-emerald-200/80 px-2.5 py-1 rounded-lg transition-colors">
                                     Muokkaa
                                 </span>
                             </div>
-                            <div id="checking-balance" class="text-xl font-bold text-slate-900 tabular-nums">0,00 €</div>
+                            <div id="checking-balance" class="font-display text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">0,00 €</div>
                         </div>
 
                         <!-- Säästötili -->
-                        <div onclick="openBalanceModal('saastotili')" class="group cursor-pointer bg-slate-50 hover:bg-indigo-50/40 border border-slate-200/80 hover:border-indigo-300 rounded-xl p-3.5 transition-all flex flex-col justify-between">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                        <div onclick="openBalanceModal('saastotili')" class="group cursor-pointer bg-slate-50/90 hover:bg-indigo-50/60 dark:bg-slate-800/70 dark:hover:bg-indigo-950/30 border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 rounded-2xl p-4 transition-all flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                                     Säästötili
                                 </span>
-                                <span class="text-xs font-semibold text-indigo-700 bg-indigo-100/80 group-hover:bg-indigo-200/80 px-2.5 py-1 rounded-lg transition-colors">
+                                <span class="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-100/80 dark:bg-indigo-500/20 group-hover:bg-indigo-200/80 px-2.5 py-1 rounded-lg transition-colors">
                                     Muokkaa
                                 </span>
                             </div>
-                            <div id="savings-balance" class="text-xl font-bold text-slate-900 tabular-nums">0,00 €</div>
+                            <div id="savings-balance" class="font-display text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">0,00 €</div>
                         </div>
                     </div>
 
-                    <!-- Tapahtumahistoria -->
+                    <!-- Tapahtumahistorian otsikko ja tilisuodatin -->
                     <div>
-                        <div class="flex items-center justify-between mb-2.5">
-                            <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tapahtumahistoria</h3>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">Tapahtumat</h3>
+                                <button type="button" onclick="setTransactionFilter('all')" data-tx-filter="all" class="tx-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 transition-colors cursor-pointer">
+                                    Kaikki
+                                </button>
+                                <button type="button" onclick="setTransactionFilter('kayttotili')" data-tx-filter="kayttotili" class="tx-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                                    Käyttötili
+                                </button>
+                                <button type="button" onclick="setTransactionFilter('saastotili')" data-tx-filter="saastotili" class="tx-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                                    Säästötili
+                                </button>
+                            </div>
                             <button type="button" id="clear-transactions-btn" onclick="requestClearTransactions()" class="text-xs text-slate-400 hover:text-rose-600 transition-colors hidden cursor-pointer">
-                                Tyhjennä historia
+                                Tyhjennä
                             </button>
                         </div>
 
-                        <div id="transactions-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                        <div id="transactions-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
                         </div>
                     </div>
                 </section>
 
             </div>
 
-            <!-- OIKEA SARAKE (7/12): Reseptit, Päivän rutiinit, Muistilaput -->
+            <!-- OIKEA SARAKE (7/12): Reseptipankki, Päivän rutiinit & Muistilaput -->
             <div class="lg:col-span-7 flex flex-col gap-6">
 
-                <!-- 4. KEITTIÖ & RESEPTIPANKKI (40 reseptiä) -->
-                <section aria-labelledby="recipes-heading" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow">
+                <!-- 3. KEITTIÖ & RESEPTIPANKKI (40 reseptiä) -->
+                <section aria-labelledby="recipes-heading" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 bento-card transition-colors">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
                         <div class="flex items-center gap-2.5">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-amber-600">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                 </svg>
                             </span>
                             <div>
-                                <h2 id="recipes-heading" class="text-base font-bold text-slate-900">Keittiö &amp; Reseptipankki</h2>
-                                <p class="text-xs text-slate-500">Päivän ruoka ja leivonnainen vaihtuvat päivittäin</p>
+                                <h2 id="recipes-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">Keittiö &amp; Reseptipankki</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Päivän ruoka ja leivonnainen vaihtuvat päivittäin</p>
                             </div>
                         </div>
 
-                        <!-- Välilehdet -->
-                        <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start sm:self-auto">
-                            <button type="button" id="tab-daily-btn" onclick="switchRecipeTab('daily')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
-                                Päivän valinnat
-                            </button>
-                            <button type="button" id="tab-all-btn" onclick="switchRecipeTab('all')" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-                                Selaa kaikkia (<span id="recipe-count-badge">40</span>)
+                        <!-- Välilehdet & Oma resepti -->
+                        <div class="flex items-center gap-2 self-start sm:self-auto">
+                            <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                                <button type="button" id="tab-daily-btn" onclick="switchRecipeTab('daily')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer">
+                                    Päivän valinnat
+                                </button>
+                                <button type="button" id="tab-all-btn" onclick="switchRecipeTab('all')" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                                    Selaa kaikkia (<span id="recipe-count-badge">40</span>)
+                                </button>
+                            </div>
+                            <button type="button" onclick="openAddRecipeModal()" class="p-2 rounded-xl bg-sage-50 hover:bg-sage-100 dark:bg-sage-500/15 dark:hover:bg-sage-500/25 text-sage-700 dark:text-emerald-300 border border-sage-200/80 dark:border-sage-500/30 transition-colors cursor-pointer" title="Lisää oma resepti">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
                             </button>
                         </div>
                     </div>
@@ -360,50 +335,50 @@
                     <!-- NÄKYMÄ 1: Päivän ruoka & Päivän leivonnainen -->
                     <div id="daily-recipes-view" class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fade-in">
                         <!-- Päivän ruoka -->
-                        <div class="group bg-gradient-to-b from-amber-50/75 to-orange-50/35 border border-amber-200/75 rounded-2xl p-4 flex flex-col justify-between transition-all hover:border-amber-300">
+                        <div class="group bg-gradient-to-b from-amber-50/80 to-orange-50/40 dark:from-amber-950/25 dark:to-slate-800/70 border border-amber-200/80 dark:border-amber-500/25 rounded-2xl p-4 flex flex-col justify-between transition-all hover:border-amber-300 dark:hover:border-amber-500/40">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/90 px-2.5 py-1 rounded-lg">
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-500/20 px-2.5 py-1 rounded-lg">
                                         🍲 Päivän ruoka
                                     </span>
-                                    <button type="button" onclick="rerollDailyRecipe('ruoka')" title="Arvo toinen ruoka" class="text-xs text-amber-700 hover:text-amber-900 hover:bg-amber-100 p-1.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer">
+                                    <button type="button" onclick="rerollDailyRecipe('ruoka')" title="Arvo toinen ruoka" class="text-xs text-amber-700 dark:text-amber-300 hover:text-amber-950 dark:hover:text-white hover:bg-amber-100 dark:hover:bg-amber-500/20 p-1.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                         <span>Arvo uusi</span>
                                     </button>
                                 </div>
-                                <h3 id="daily-food-title" class="text-lg font-bold text-slate-900 mb-1.5 leading-snug">Ladataan...</h3>
-                                <p id="daily-food-desc" class="text-xs text-slate-600 line-clamp-2 mb-3">...</p>
+                                <h3 id="daily-food-title" class="font-display text-lg font-bold text-slate-900 dark:text-white mb-1.5 leading-snug">Ladataan...</h3>
+                                <p id="daily-food-desc" class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mb-3">...</p>
                             </div>
-                            <div class="pt-3 border-t border-amber-200/50 flex items-center justify-between">
-                                <span id="daily-food-time" class="text-xs font-medium text-slate-500">⏱ 30 min</span>
-                                <button type="button" id="daily-food-open-btn" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-white hover:bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                            <div class="pt-3 border-t border-amber-200/60 dark:border-slate-700/70 flex items-center justify-between">
+                                <span id="daily-food-time" class="text-xs font-medium text-slate-500 dark:text-slate-400">⏱ 30 min</span>
+                                <button type="button" id="daily-food-open-btn" class="text-xs font-semibold text-amber-800 dark:text-amber-200 hover:text-amber-950 bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700 border border-amber-200 dark:border-amber-500/30 px-3 py-1.5 rounded-xl shadow-xs transition-colors cursor-pointer">
                                     Katso resepti &rarr;
                                 </button>
                             </div>
                         </div>
 
                         <!-- Päivän leivonnainen -->
-                        <div class="group bg-gradient-to-b from-rose-50/75 to-pink-50/35 border border-rose-200/75 rounded-2xl p-4 flex flex-col justify-between transition-all hover:border-rose-300">
+                        <div class="group bg-gradient-to-b from-rose-50/80 to-pink-50/40 dark:from-rose-950/25 dark:to-slate-800/70 border border-rose-200/80 dark:border-rose-500/25 rounded-2xl p-4 flex flex-col justify-between transition-all hover:border-rose-300 dark:hover:border-rose-500/40">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100/90 px-2.5 py-1 rounded-lg">
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 bg-rose-100/90 dark:bg-rose-500/20 px-2.5 py-1 rounded-lg">
                                         🥐 Päivän leivonnainen
                                     </span>
-                                    <button type="button" onclick="rerollDailyRecipe('leivonnainen')" title="Arvo toinen leivonnainen" class="text-xs text-rose-700 hover:text-rose-900 hover:bg-rose-100 p-1.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer">
+                                    <button type="button" onclick="rerollDailyRecipe('leivonnainen')" title="Arvo toinen leivonnainen" class="text-xs text-rose-700 dark:text-rose-300 hover:text-rose-950 dark:hover:text-white hover:bg-rose-100 dark:hover:bg-rose-500/20 p-1.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                         <span>Arvo uusi</span>
                                     </button>
                                 </div>
-                                <h3 id="daily-baking-title" class="text-lg font-bold text-slate-900 mb-1.5 leading-snug">Ladataan...</h3>
-                                <p id="daily-baking-desc" class="text-xs text-slate-600 line-clamp-2 mb-3">...</p>
+                                <h3 id="daily-baking-title" class="font-display text-lg font-bold text-slate-900 dark:text-white mb-1.5 leading-snug">Ladataan...</h3>
+                                <p id="daily-baking-desc" class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mb-3">...</p>
                             </div>
-                            <div class="pt-3 border-t border-rose-200/50 flex items-center justify-between">
-                                <span id="daily-baking-time" class="text-xs font-medium text-slate-500">⏱ 45 min</span>
-                                <button type="button" id="daily-baking-open-btn" class="text-xs font-semibold text-rose-800 hover:text-rose-950 bg-white hover:bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                            <div class="pt-3 border-t border-rose-200/60 dark:border-slate-700/70 flex items-center justify-between">
+                                <span id="daily-baking-time" class="text-xs font-medium text-slate-500 dark:text-slate-400">⏱ 45 min</span>
+                                <button type="button" id="daily-baking-open-btn" class="text-xs font-semibold text-rose-800 dark:text-rose-200 hover:text-rose-950 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-slate-700 border border-rose-200 dark:border-rose-500/30 px-3 py-1.5 rounded-xl shadow-xs transition-colors cursor-pointer">
                                     Katso resepti &rarr;
                                 </button>
                             </div>
@@ -417,17 +392,20 @@
                                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
-                                <input id="recipe-search-input" type="text" oninput="renderRecipeBrowser()" placeholder="Hae nimellä tai raaka-aineella (esim. lohi, kaneli)..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                                <input id="recipe-search-input" type="text" oninput="renderRecipeBrowser()" placeholder="Hae nimellä tai raaka-aineella (esim. lohi, kaneli)..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                             </div>
-                            <div class="flex gap-1.5">
-                                <button type="button" onclick="setRecipeFilter('all')" data-filter="all" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 text-white transition-colors cursor-pointer">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setRecipeFilter('all')" data-filter="all" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 transition-colors cursor-pointer">
                                     Kaikki
                                 </button>
-                                <button type="button" onclick="setRecipeFilter('ruoka')" data-filter="ruoka" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer">
+                                <button type="button" onclick="setRecipeFilter('ruoka')" data-filter="ruoka" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
                                     🍲 Ruoat
                                 </button>
-                                <button type="button" onclick="setRecipeFilter('leivonnainen')" data-filter="leivonnainen" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer">
+                                <button type="button" onclick="setRecipeFilter('leivonnainen')" data-filter="leivonnainen" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
                                     🥐 Leivonnaiset
+                                </button>
+                                <button type="button" onclick="setRecipeFilter('omat')" data-filter="omat" class="recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                                    ⭐ Omat
                                 </button>
                             </div>
                         </div>
@@ -437,34 +415,34 @@
                     </div>
                 </section>
 
-                <!-- 5. PÄIVÄN RUTIINIT (Habit Tracker) -->
-                <section aria-labelledby="habits-heading" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow">
+                <!-- 4. PÄIVÄN RUTIINIT (Habit Tracker) -->
+                <section aria-labelledby="habits-heading" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 bento-card transition-colors">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-orange-50 text-orange-600">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-500/15 text-orange-600 dark:text-orange-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                             </span>
                             <div>
-                                <h2 id="habits-heading" class="text-base font-bold text-slate-900">Päivän rutiinit</h2>
-                                <p class="text-xs text-slate-500">Nollautuu automaattisesti uuden päivän alkaessa</p>
+                                <h2 id="habits-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">Päivän rutiinit</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Nollautuu automaattisesti uuden päivän alkaessa</p>
                             </div>
                         </div>
-                        <span id="habits-progress-text" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl tabular-nums">
+                        <span id="habits-progress-text" class="text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-xl tabular-nums">
                             0 / 0 valmis
                         </span>
                     </div>
 
                     <!-- Edistymispalkki -->
-                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
                         <div id="habits-progress-bar" class="h-full bg-gradient-to-r from-sage-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
                     </div>
 
                     <!-- Uuden rutiinin lisäys -->
                     <form onsubmit="addHabit(event)" class="flex gap-2 mb-4">
-                        <input id="new-habit-input" type="text" required placeholder="Lisää uusi päivittäinen rutiini (esim. Venyttele 10 min)..." class="flex-1 px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
-                        <button type="submit" class="inline-flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors shrink-0 cursor-pointer">
+                        <input id="new-habit-input" type="text" required placeholder="Lisää uusi päivittäinen rutiini (esim. Venyttele 10 min)..." class="flex-1 px-3.5 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                        <button type="submit" class="inline-flex items-center gap-1 bg-slate-900 hover:bg-slate-800 dark:bg-sage-600 dark:hover:bg-sage-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors shrink-0 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                             </svg>
@@ -477,39 +455,40 @@
                     </div>
                 </section>
 
-                <!-- 6. MUISTILAPUT -->
-                <section aria-labelledby="notes-heading" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow">
+                <!-- 5. MUISTILAPUT -->
+                <section aria-labelledby="notes-heading" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 bento-card transition-colors">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-violet-50 text-violet-600">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                 </svg>
                             </span>
                             <div>
-                                <h2 id="notes-heading" class="text-base font-bold text-slate-900">Muistilaput</h2>
-                                <p class="text-xs text-slate-500">Tallentuvat automaattisesti selaimeen</p>
+                                <h2 id="notes-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">Muistilaput</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Kiinnitä tärkeimmät ylös tai ruksi tehdyksi</p>
                             </div>
                         </div>
                         <span id="notes-count" class="text-xs font-medium text-slate-400">0 lappua</span>
                     </div>
 
                     <!-- Uuden muistilapun lomake -->
-                    <form onsubmit="addNote(event)" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 mb-5">
-                        <input id="note-title-input" type="text" placeholder="Otsikko (valinnainen)..." class="w-full bg-transparent text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none mb-1.5">
-                        <textarea id="note-body-input" rows="2" required placeholder="Kirjoita muistilappu, idea tai muistettava asia..." class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none resize-none"></textarea>
+                    <form onsubmit="addNote(event)" class="bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-3.5 mb-5">
+                        <input id="note-title-input" type="text" placeholder="Otsikko (valinnainen)..." class="w-full bg-transparent text-sm font-semibold text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none mb-1.5">
+                        <textarea id="note-body-input" rows="2" required placeholder="Kirjoita muistilappu, idea tai muistettava asia..." class="w-full bg-transparent text-sm text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none resize-none"></textarea>
                         
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-2 border-t border-slate-200/70">
-                            <!-- Värin valinta: keltainen, sininen, vihreä, pinkki -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                            <!-- 5 väriä: keltainen, minttu, taivaansininen, persikka, laventeli -->
                             <div class="flex items-center gap-2" role="radiogroup" aria-label="Valitse muistilapun väri">
                                 <span class="text-xs text-slate-400">Väri:</span>
-                                <button type="button" onclick="selectNoteColor('yellow')" data-color="yellow" class="note-color-btn w-5 h-5 rounded-full bg-amber-200 border-2 border-slate-800 transition-transform scale-110 cursor-pointer" title="Keltainen"></button>
-                                <button type="button" onclick="selectNoteColor('blue')" data-color="blue" class="note-color-btn w-5 h-5 rounded-full bg-sky-200 border border-sky-400 transition-transform cursor-pointer" title="Sininen"></button>
-                                <button type="button" onclick="selectNoteColor('green')" data-color="green" class="note-color-btn w-5 h-5 rounded-full bg-emerald-200 border border-emerald-400 transition-transform cursor-pointer" title="Vihreä"></button>
-                                <button type="button" onclick="selectNoteColor('pink')" data-color="pink" class="note-color-btn w-5 h-5 rounded-full bg-pink-200 border border-pink-400 transition-transform cursor-pointer" title="Pinkki"></button>
+                                <button type="button" onclick="selectNoteColor('yellow')" data-color="yellow" class="note-color-btn w-5 h-5 rounded-full bg-amber-200 border-2 border-slate-800 dark:border-white transition-transform scale-110 cursor-pointer" title="Keltainen"></button>
+                                <button type="button" onclick="selectNoteColor('mint')" data-color="mint" class="note-color-btn w-5 h-5 rounded-full bg-emerald-200 border border-emerald-400 transition-transform cursor-pointer" title="Minttu"></button>
+                                <button type="button" onclick="selectNoteColor('sky')" data-color="sky" class="note-color-btn w-5 h-5 rounded-full bg-sky-200 border border-sky-400 transition-transform cursor-pointer" title="Taivaansininen"></button>
+                                <button type="button" onclick="selectNoteColor('peach')" data-color="peach" class="note-color-btn w-5 h-5 rounded-full bg-orange-200 border border-orange-400 transition-transform cursor-pointer" title="Persikka"></button>
+                                <button type="button" onclick="selectNoteColor('lavender')" data-color="lavender" class="note-color-btn w-5 h-5 rounded-full bg-violet-200 border border-violet-400 transition-transform cursor-pointer" title="Laventeli"></button>
                             </div>
 
-                            <button type="submit" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors cursor-pointer">
+                            <button type="submit" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 dark:bg-sage-600 dark:hover:bg-sage-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
@@ -530,14 +509,14 @@
     <!-- ===================================================================== -->
     <!-- MODAALI 1: TILIN SALDON MUOKKAUS (Kysyy aina syyn muutokselle)         -->
     <!-- ===================================================================== -->
-    <div id="balance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 animate-fade-in">
+    <div id="balance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 animate-fade-in">
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <h3 id="balance-modal-title" class="text-lg font-bold text-slate-900">Muokkaa tiliä</h3>
-                    <p id="balance-modal-subtitle" class="text-xs text-slate-500">Nykyinen saldo: 0,00 €</p>
+                    <h3 id="balance-modal-title" class="font-display text-lg font-bold text-slate-900 dark:text-white">Muokkaa tiliä</h3>
+                    <p id="balance-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Nykyinen saldo: 0,00 €</p>
                 </div>
-                <button type="button" onclick="closeModal('balance-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+                <button type="button" onclick="closeModal('balance-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -547,52 +526,52 @@
             <form onsubmit="submitBalanceChange(event)" class="space-y-4">
                 <input type="hidden" id="balance-account-id">
 
-                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
-                    <button type="button" id="mode-delta-btn" onclick="setBalanceEditMode('delta')" class="py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
+                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                    <button type="button" id="mode-delta-btn" onclick="setBalanceEditMode('delta')" class="py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer">
                         Lisää / Vähennä (€)
                     </button>
-                    <button type="button" id="mode-exact-btn" onclick="setBalanceEditMode('exact')" class="py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                    <button type="button" id="mode-exact-btn" onclick="setBalanceEditMode('exact')" class="py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
                         Syötä uusi saldo
                     </button>
                 </div>
 
                 <div id="delta-input-group">
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Summa (€)</label>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Summa (€)</label>
                     <div class="flex gap-2">
-                        <div class="inline-flex rounded-xl border border-slate-200 overflow-hidden shrink-0">
+                        <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0">
                             <button type="button" id="sign-minus-btn" onclick="setDeltaSign(-1)" class="px-3.5 py-2 text-sm font-bold bg-rose-500 text-white transition-colors cursor-pointer">
                                 &minus; Meno
                             </button>
-                            <button type="button" id="sign-plus-btn" onclick="setDeltaSign(1)" class="px-3.5 py-2 text-sm font-bold bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                            <button type="button" id="sign-plus-btn" onclick="setDeltaSign(1)" class="px-3.5 py-2 text-sm font-bold bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer">
                                 + Tulo
                             </button>
                         </div>
-                        <input id="balance-delta-amount" type="number" step="0.01" min="0.01" placeholder="0.00" oninput="updateBalancePreview()" class="w-full px-3.5 py-2 text-sm font-semibold border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                        <input id="balance-delta-amount" type="number" step="0.01" min="0.01" placeholder="0.00" oninput="updateBalancePreview()" class="w-full px-3.5 py-2 text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                     </div>
                 </div>
 
                 <div id="exact-input-group" class="hidden">
-                    <label for="balance-exact-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Uusi saldo (€)</label>
-                    <input id="balance-exact-amount" type="number" step="0.01" placeholder="0.00" oninput="updateBalancePreview()" class="w-full px-3.5 py-2 text-sm font-semibold border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                    <label for="balance-exact-amount" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Uusi saldo (€)</label>
+                    <input id="balance-exact-amount" type="number" step="0.01" placeholder="0.00" oninput="updateBalancePreview()" class="w-full px-3.5 py-2 text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                 </div>
 
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between text-xs">
-                    <span class="text-slate-500">Muutos: <strong id="preview-diff" class="text-slate-800">0,00 €</strong></span>
-                    <span class="text-slate-500">Uusi saldo: <strong id="preview-new-balance" class="text-slate-900">0,00 €</strong></span>
+                <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 rounded-xl p-3 flex items-center justify-between text-xs">
+                    <span class="text-slate-500 dark:text-slate-400">Muutos: <strong id="preview-diff" class="text-slate-800 dark:text-white">0,00 €</strong></span>
+                    <span class="text-slate-500 dark:text-slate-400">Uusi saldo: <strong id="preview-new-balance" class="text-slate-900 dark:text-white">0,00 €</strong></span>
                 </div>
 
                 <div>
-                    <label id="balance-reason-label" for="balance-reason-input" class="block text-xs font-bold text-slate-800 mb-1.5">
+                    <label id="balance-reason-label" for="balance-reason-input" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                         Mitä ostit tai mihin raha meni? *
                     </label>
-                    <input id="balance-reason-input" type="text" required placeholder="Esim. Ruokaostokset K-Market, kahvi..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                    <input id="balance-reason-input" type="text" required placeholder="Esim. Ruokaostokset, kahvila, palkka..." class="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('balance-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer">
+                    <button type="button" onclick="closeModal('balance-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
                         Peruuta
                     </button>
-                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition-colors cursor-pointer">
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-sage-600 dark:hover:bg-sage-500 text-white rounded-xl transition-colors cursor-pointer">
                         Tallenna muutos
                     </button>
                 </div>
@@ -603,20 +582,20 @@
     <!-- ===================================================================== -->
     <!-- MODAALI 2: RESEPTIN KOKO OHJE + LISÄÄ OSTOSLISTALLE                   -->
     <!-- ===================================================================== -->
-    <div id="recipe-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-xl border border-slate-100 animate-fade-in">
-            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+    <div id="recipe-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 dark:border-slate-800 animate-fade-in">
+            <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2 mb-1.5">
                         <span id="modal-recipe-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800">
                             Ruoka
                         </span>
-                        <span id="modal-recipe-time" class="text-xs font-medium text-slate-500">⏱ 30 min</span>
-                        <span id="modal-recipe-servings" class="text-xs font-medium text-slate-500">&bull; 4 annosta</span>
+                        <span id="modal-recipe-time" class="text-xs font-medium text-slate-500 dark:text-slate-400">⏱ 30 min</span>
+                        <span id="modal-recipe-servings" class="text-xs font-medium text-slate-500 dark:text-slate-400">&bull; 4 annosta</span>
                     </div>
-                    <h3 id="modal-recipe-title" class="text-xl font-bold text-slate-900">Reseptin nimi</h3>
+                    <h3 id="modal-recipe-title" class="font-display text-xl font-bold text-slate-900 dark:text-white">Reseptin nimi</h3>
                 </div>
-                <button type="button" onclick="closeModal('recipe-detail-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer">
+                <button type="button" onclick="closeModal('recipe-detail-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -624,34 +603,34 @@
             </div>
 
             <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
-                <p id="modal-recipe-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                <p id="modal-recipe-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
-                <div class="bg-sand-50 border border-sand-200/80 rounded-xl p-4">
-                    <div class="flex items-center justify-between gap-2 mb-2.5">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Ainesosat</h4>
-                        <button type="button" id="modal-add-ingredients-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-100 hover:bg-amber-200/80 text-amber-900 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                <div class="bg-sand-50 dark:bg-slate-800/80 border border-sand-200/80 dark:border-slate-700 rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Ainesosat</h4>
+                        <button type="button" id="modal-add-ingredients-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-100 hover:bg-amber-200/80 dark:bg-amber-500/20 dark:hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
                             <span>Lisää ainekset ostoslistalle</span>
                         </button>
                     </div>
-                    <ul id="modal-recipe-ingredients" class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                    <ul id="modal-recipe-ingredients" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-200 list-disc list-inside">
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">Valmistusohje</h4>
-                    <ol id="modal-recipe-steps" class="space-y-2.5 text-sm text-slate-700 list-decimal list-inside leading-relaxed">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2.5">Valmistusohje</h4>
+                    <ol id="modal-recipe-steps" class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200 list-decimal list-inside leading-relaxed">
                     </ol>
                 </div>
             </div>
 
-            <div class="p-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/60 rounded-b-2xl">
-                <button type="button" id="modal-delete-custom-recipe-btn" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer">
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/50 rounded-b-3xl">
+                <button type="button" id="modal-delete-custom-recipe-btn" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer">
                     Poista oma resepti
                 </button>
-                <button type="button" onclick="closeModal('recipe-detail-modal')" class="ml-auto px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition-colors cursor-pointer">
+                <button type="button" onclick="closeModal('recipe-detail-modal')" class="ml-auto px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-xl transition-colors cursor-pointer">
                     Sulje
                 </button>
             </div>
@@ -661,30 +640,30 @@
     <!-- ===================================================================== -->
     <!-- MODAALI 3: OSTOSLISTA                                                 -->
     <!-- ===================================================================== -->
-    <div id="shopping-list-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-100 animate-fade-in">
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+    <div id="shopping-list-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-100 dark:border-slate-800 animate-fade-in">
+            <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">Ostoslista</h3>
-                        <p id="shopping-modal-subtitle" class="text-xs text-slate-500">0 tuotetta listalla</p>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Ostoslista</h3>
+                        <p id="shopping-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">0 tuotetta listalla</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeModal('shopping-list-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+                <button type="button" onclick="closeModal('shopping-list-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <div class="p-4 border-b border-slate-100">
+            <div class="p-4 border-b border-slate-100 dark:border-slate-800">
                 <form onsubmit="addShoppingItemManual(event)" class="flex gap-2">
-                    <input id="new-shopping-item-input" type="text" required placeholder="Lisää tuote (esim. Kauramaito, banaani)..." class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500">
+                    <input id="new-shopping-item-input" type="text" required placeholder="Lisää tuote (esim. Kauramaito, banaani)..." class="flex-1 px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500">
                     <button type="submit" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer">
                         Lisää
                     </button>
@@ -694,11 +673,11 @@
             <div id="shopping-list-items" class="p-4 overflow-y-auto space-y-1.5 flex-1">
             </div>
 
-            <div class="p-4 border-t border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70 rounded-b-2xl">
-                <button type="button" onclick="clearCheckedShoppingItems()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer">
-                    Poista ruksitut
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/50 rounded-b-3xl">
+                <button type="button" onclick="clearCheckedShoppingItems()" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                    Tyhjennä ruksitut
                 </button>
-                <button type="button" onclick="clearAllShoppingItems()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer">
+                <button type="button" onclick="clearAllShoppingItems()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer">
                     Tyhjennä kaikki
                 </button>
             </div>
@@ -708,11 +687,11 @@
     <!-- ===================================================================== -->
     <!-- MODAALI 4: LISÄÄ OMA RESEPTI                                          -->
     <!-- ===================================================================== -->
-    <div id="add-recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-xl border border-slate-100 animate-fade-in">
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="text-lg font-bold text-slate-900">Lisää oma resepti</h3>
-                <button type="button" onclick="closeModal('add-recipe-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+    <div id="add-recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 dark:border-slate-800 animate-fade-in">
+            <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Lisää oma resepti</h3>
+                <button type="button" onclick="closeModal('add-recipe-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -722,12 +701,12 @@
             <form onsubmit="saveCustomRecipe(event)" class="p-5 overflow-y-auto space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Reseptin nimi *</label>
-                        <input id="new-recipe-title" type="text" required placeholder="Esim. Isoäidin omenapiirakka" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Reseptin nimi *</label>
+                        <input id="new-recipe-title" type="text" required placeholder="Esim. Isoäidin omenapiirakka" class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategoria *</label>
-                        <select id="new-recipe-category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategoria *</label>
+                        <select id="new-recipe-category" class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                             <option value="ruoka">🍲 Ruoka</option>
                             <option value="leivonnainen">🥐 Leivonnainen</option>
                         </select>
@@ -736,32 +715,32 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Valmistusaika</label>
-                        <input id="new-recipe-time" type="text" placeholder="Esim. 40 min" value="30 min" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Valmistusaika</label>
+                        <input id="new-recipe-time" type="text" placeholder="Esim. 40 min" value="30 min" class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Annosmäärä</label>
-                        <input id="new-recipe-servings" type="text" placeholder="Esim. 4 annosta" value="4 annosta" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Annosmäärä</label>
+                        <input id="new-recipe-servings" type="text" placeholder="Esim. 4 annosta" value="4 annosta" class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Lyhyt kuvaus</label>
-                    <input id="new-recipe-desc" type="text" placeholder="Muutamalla sanalla millainen herkku on kyseessä..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Lyhyt kuvaus</label>
+                    <input id="new-recipe-desc" type="text" placeholder="Muutamalla sanalla millainen herkku on kyseessä..." class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ainesosat (yksi per rivi) *</label>
-                    <textarea id="new-recipe-ingredients" rows="4" required placeholder="2 dl vehnäjauhoja&#10;1 dl sokeria&#10;2 kananmunaa" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ainesosat (yksi per rivi) *</label>
+                    <textarea id="new-recipe-ingredients" rows="4" required placeholder="2 dl vehnäjauhoja&#10;1 dl sokeria&#10;2 kananmunaa" class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Valmistusohje (vaihe per rivi) *</label>
-                    <textarea id="new-recipe-steps" rows="4" required placeholder="Sekoita kuivat aineet kulhossa.&#10;Lisää munat ja sekoita tasaiseksi.&#10;Paista 200 asteessa 20 minuuttia." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Valmistusohje (vaihe per rivi) *</label>
+                    <textarea id="new-recipe-steps" rows="4" required placeholder="Sekoita kuivat aineet kulhossa.&#10;Lisää munat ja sekoita tasaiseksi.&#10;Paista 200 asteessa 20 minuuttia." class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"></textarea>
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('add-recipe-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer">
+                    <button type="button" onclick="closeModal('add-recipe-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
                         Peruuta
                     </button>
                     <button type="submit" class="px-4 py-2 text-xs font-semibold bg-sage-600 hover:bg-sage-700 text-white rounded-xl transition-colors cursor-pointer">
@@ -775,11 +754,11 @@
     <!-- ===================================================================== -->
     <!-- MODAALI 5: MUISTILAPUN MUOKKAUS                                       -->
     <!-- ===================================================================== -->
-    <div id="edit-note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 animate-fade-in">
+    <div id="edit-note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 animate-fade-in">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Muokkaa muistilappua</h3>
-                <button type="button" onclick="closeModal('edit-note-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Muokkaa muistilappua</h3>
+                <button type="button" onclick="closeModal('edit-note-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -789,18 +768,18 @@
             <form onsubmit="saveEditedNote(event)" class="space-y-3">
                 <input type="hidden" id="edit-note-id">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Otsikko</label>
-                    <input id="edit-note-title" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Otsikko</label>
+                    <input id="edit-note-title" type="text" class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sisältö</label>
-                    <textarea id="edit-note-body" rows="4" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sisältö</label>
+                    <textarea id="edit-note-body" rows="4" required class="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('edit-note-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer">
+                    <button type="button" onclick="closeModal('edit-note-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
                         Peruuta
                     </button>
-                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition-colors cursor-pointer">
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-sage-600 dark:hover:bg-sage-500 text-white rounded-xl transition-colors cursor-pointer">
                         Tallenna
                     </button>
                 </div>
@@ -809,61 +788,42 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAALI 6: ASETUKSET, HSL API-AVAIN & VARMUUSKOPIOINTI (JSON)         -->
+    <!-- MODAALI 6: ASETUKSET & VARMUUSKOPIOINTI (JSON)                         -->
     <!-- ===================================================================== -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-slate-100 animate-fade-in">
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 animate-fade-in">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Asetukset &amp; Varmuuskopio</h3>
-                <button type="button" onclick="closeModal('settings-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Asetukset &amp; Varmuuskopio</h3>
+                <button type="button" onclick="closeModal('settings-modal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Osio A: Digitransit API-avain -->
-            <form onsubmit="saveHslApiKey(event)" class="space-y-3 pb-5 border-b border-slate-100">
-                <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-[#007ac9] text-white text-[11px] font-bold">HSL</span>
-                    <h4 class="text-sm font-bold text-slate-800">Digitransit API-avain (valinnainen)</h4>
-                </div>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                    Syötä ilmainen <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700">digitransit-subscription-key</code> saadaksesi reaaliaikaiset GPS-ennusteet pysäkeille H1028, H1058 ja Lauttasaaren metroasemalle. Ilman avainta käytetään aikatauluarviota.
-                </p>
-                <input id="hsl-api-key-input" type="text" placeholder="Liitä Digitransit API-avain..." class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 font-mono">
-                <div class="flex items-center justify-between">
-                    <button type="button" onclick="clearHslApiKey()" class="text-xs font-medium text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer">
-                        Poista avain
-                    </button>
-                    <button type="submit" class="px-3.5 py-2 text-xs font-semibold bg-[#007ac9] hover:bg-sky-700 text-white rounded-xl transition-colors cursor-pointer">
-                        Tallenna API-avain
-                    </button>
-                </div>
-            </form>
+            <div class="space-y-4">
+                <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 dark:text-white">Tietojen varmuuskopiointi (JSON)</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Kaikki rahatiedot, muistilaput, ostoslista, päivän rutiinit ja omat reseptit tallentuvat automaattisesti selaimeesi. Voit ladata tiedot varmuuskopioksi tai siirtää ne toiselle laitteelle.
+                    </p>
 
-            <!-- Osio B: JSON-varmuuskopion vienti ja tuonti -->
-            <div class="pt-5 space-y-3">
-                <h4 class="text-sm font-bold text-slate-800">Tietojen varmuuskopiointi (JSON)</h4>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                    Tallenna kaikki rahatiedot, muistilaput, ostoslista, päivän rutiinit ja omat reseptit tiedostoksi tai palauta aiempi varmuuskopio.
-                </p>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="exportBackupJson()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-sage-600 dark:hover:bg-sage-500 text-white rounded-xl transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <span>Lataa kopio</span>
+                        </button>
 
-                <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button type="button" onclick="exportBackupJson()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition-colors cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                        </svg>
-                        <span>Vie varmuuskopio</span>
-                    </button>
-
-                    <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl transition-colors cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                        </svg>
-                        <span>Tuo varmuuskopio</span>
-                        <input id="import-backup-input" type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
-                    </label>
+                        <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-white dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-600 rounded-xl transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                            </svg>
+                            <span>Tuo kopio</span>
+                            <input id="import-backup-input" type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1744,24 +1704,21 @@
             CUSTOM_RECIPES: 'arjen_kojelauta_custom_recipes_v1',
             HABITS: 'arjen_kojelauta_habits_v1',
             SHOPPING: 'arjen_kojelauta_shopping_v1',
-            HSL_SETTINGS: 'arjen_kojelauta_hsl_v2'
+            THEME: 'arjen_kojelauta_theme_v1'
         };
 
         const appState = {
+            theme: 'light',
             finance: {
                 kayttotili: 0,
                 saastotili: 0,
                 transactions: []
             },
+            transactionFilter: 'all',
             notes: [],
             customRecipes: [],
             habits: [],
             shoppingList: [],
-            hsl: {
-                activeTab: 'H1028',
-                metroDirection: 'ALL',
-                apiKey: ''
-            },
             dailyOverrides: {
                 ruoka: null,
                 leivonnainen: null
@@ -1789,7 +1746,49 @@
             return `${year}-${month}-${day}`;
         }
 
+        // --- Teeman hallinta (Vaalea / Tumma) ---
+        function applyTheme(theme) {
+            appState.theme = theme === 'dark' ? 'dark' : 'light';
+            const root = document.documentElement;
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const moonIcon = document.getElementById('theme-icon-moon');
+
+            if (appState.theme === 'dark') {
+                root.classList.add('dark');
+                if (sunIcon) sunIcon.classList.remove('hidden');
+                if (moonIcon) moonIcon.classList.add('hidden');
+            } else {
+                root.classList.remove('dark');
+                if (sunIcon) sunIcon.classList.add('hidden');
+                if (moonIcon) moonIcon.classList.remove('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const nextTheme = appState.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            try {
+                localStorage.setItem(STORAGE_KEYS.THEME, nextTheme);
+            } catch (e) {}
+            showToast(nextTheme === 'dark' ? 'Tumma teema käytössä' : 'Vaalea teema käytössä');
+        }
+
         function loadState() {
+            // Teema
+            try {
+                const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    applyTheme(savedTheme);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    applyTheme('dark');
+                } else {
+                    applyTheme('light');
+                }
+            } catch (e) {
+                applyTheme('light');
+            }
+
+            // Rahatilanne
             try {
                 const savedFinance = localStorage.getItem(STORAGE_KEYS.FINANCE);
                 if (savedFinance) {
@@ -1804,6 +1803,7 @@
                 console.warn('Rahatilanteen lataus epäonnistui:', e);
             }
 
+            // Muistilaput
             try {
                 const savedNotes = localStorage.getItem(STORAGE_KEYS.NOTES);
                 if (savedNotes) {
@@ -1814,7 +1814,8 @@
                             id: 'welcome-note-1',
                             title: 'Tervetuloa kojelautaan! 👋',
                             body: 'Kaikki muistilappusi, tilisi tapahtumat, päivän rutiinit, ostoslista ja omat reseptisi tallentuvat selaimeen.',
-                            color: 'green',
+                            color: 'mint',
+                            pinned: true,
                             done: false,
                             createdAt: new Date().toISOString()
                         }
@@ -1825,6 +1826,7 @@
                 console.warn('Muistilappujen lataus epäonnistui:', e);
             }
 
+            // Omat reseptit
             try {
                 const savedRecipes = localStorage.getItem(STORAGE_KEYS.CUSTOM_RECIPES);
                 if (savedRecipes) {
@@ -1834,6 +1836,7 @@
                 console.warn('Omien reseptien lataus epäonnistui:', e);
             }
 
+            // Päivän rutiinit
             try {
                 const savedHabits = localStorage.getItem(STORAGE_KEYS.HABITS);
                 if (savedHabits) {
@@ -1841,8 +1844,8 @@
                 } else {
                     appState.habits = [
                         { id: 'habit-1', title: 'Juo 2 l vettä', streak: 2, completedDate: null },
-                        { id: 'habit-2', title: 'Liikunta / kävely ulkona', streak: 1, completedDate: null },
-                        { id: 'habit-3', title: 'Lue kirjaa 15 min', streak: 0, completedDate: null }
+                        { id: 'habit-2', title: 'Liikunta / ulkoilu', streak: 1, completedDate: null },
+                        { id: 'habit-3', title: 'Lue 15 min', streak: 0, completedDate: null }
                     ];
                     saveHabits();
                 }
@@ -1851,6 +1854,7 @@
                 console.warn('Rutiinien lataus epäonnistui:', e);
             }
 
+            // Ostoslista
             try {
                 const savedShopping = localStorage.getItem(STORAGE_KEYS.SHOPPING);
                 if (savedShopping) {
@@ -1858,18 +1862,6 @@
                 }
             } catch (e) {
                 console.warn('Ostoslistan lataus epäonnistui:', e);
-            }
-
-            try {
-                const savedHsl = localStorage.getItem(STORAGE_KEYS.HSL_SETTINGS);
-                if (savedHsl) {
-                    const parsedHsl = JSON.parse(savedHsl);
-                    appState.hsl.apiKey = parsedHsl.apiKey || '';
-                    appState.hsl.activeTab = parsedHsl.activeTab || 'H1028';
-                    appState.hsl.metroDirection = parsedHsl.metroDirection || 'ALL';
-                }
-            } catch (e) {
-                console.warn('HSL-asetusten lataus epäonnistui:', e);
             }
         }
 
@@ -1888,25 +1880,32 @@
         function saveShoppingList() {
             try { localStorage.setItem(STORAGE_KEYS.SHOPPING, JSON.stringify(appState.shoppingList)); } catch (e) {}
         }
-        function saveHslSettings() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.HSL_SETTINGS, JSON.stringify({
-                    apiKey: appState.hsl.apiKey,
-                    activeTab: appState.hsl.activeTab,
-                    metroDirection: appState.hsl.metroDirection
-                }));
-            } catch (e) {}
-        }
 
         function getAllRecipes() {
             return [...appState.customRecipes, ...DEFAULT_RECIPES];
         }
 
         // =====================================================================
-        // 3. KELLO & PÄIVÄMÄÄRÄ
+        // 3. TERVEHDYS, KELLO & PÄIVÄMÄÄRÄ
         // =====================================================================
         function updateClockAndDate() {
             const now = new Date();
+            const hour = now.getHours();
+
+            let greeting = 'Päivää!';
+            if (hour >= 5 && hour < 10) {
+                greeting = 'Hyvää huomenta!';
+            } else if (hour >= 10 && hour < 17) {
+                greeting = 'Hyvää päivää!';
+            } else if (hour >= 17 && hour < 22) {
+                greeting = 'Hyvää iltaa!';
+            } else {
+                greeting = 'Hyvää yötä!';
+            }
+
+            const greetingEl = document.getElementById('greeting-title');
+            if (greetingEl) greetingEl.textContent = greeting;
+
             const dateOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
             const dateEl = document.getElementById('current-date-display');
             if (dateEl) {
@@ -1964,6 +1963,13 @@
             return dirs[index];
         }
 
+        function getUvDescription(uv) {
+            if (uv < 3) return 'Matala';
+            if (uv < 6) return 'Kohtalainen';
+            if (uv < 8) return 'Korkea';
+            return 'Erittäin korkea';
+        }
+
         function formatTemp(val) {
             const rounded = Math.round(val);
             return rounded > 0 ? `+${rounded}°` : `${rounded}°`;
@@ -1975,22 +1981,22 @@
             const isWinter = month <= 2 || month >= 10;
             const baseTemp = isWinter ? -1 : (month >= 5 && month <= 7 ? 18 : 8);
             const icon = isWinter ? '⛅' : '🌤️';
-            const text = isWinter ? 'Puolipilvistä (varatiedot)' : 'Enimmäkseen selkeää (varatiedot)';
+            const text = isWinter ? 'Puolipilvistä' : 'Enimmäkseen selkeää';
 
-            document.getElementById('weather-source-label').textContent = 'Sää tänään • Varatiedot';
+            document.getElementById('weather-source-label').textContent = 'Sää tänään • Paikallinen arvio';
             document.getElementById('weather-content').innerHTML = `
                 <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-sky-100 flex items-center justify-center text-3xl select-none shrink-0">
+                    <div class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 shadow-xs border border-sky-100 dark:border-slate-700 flex items-center justify-center text-3xl select-none shrink-0">
                         ${icon}
                     </div>
                     <div>
                         <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">${formatTemp(baseTemp)}C</span>
-                            <span class="text-xs font-medium text-slate-500 bg-white/85 border border-sky-100 px-2 py-0.5 rounded-lg">
+                            <span class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">${formatTemp(baseTemp)}C</span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-300 bg-white/90 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 px-2.5 py-0.5 rounded-lg">
                                 Tuntuu kuin ${formatTemp(baseTemp - 3)}C
                             </span>
                         </div>
-                        <p class="text-sm font-semibold text-slate-700 mt-1">${text}</p>
+                        <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">${text}</p>
                     </div>
                 </div>
             `;
@@ -2000,8 +2006,9 @@
             document.getElementById('weather-wind-dir').textContent = 'Lounaasta';
             document.getElementById('weather-precip').textContent = '20 %';
             document.getElementById('weather-precip-mm').textContent = 'Nyt 0,0 mm';
-            document.getElementById('weather-humidity').textContent = '78 %';
-            document.getElementById('weather-clouds').textContent = '55 %';
+            document.getElementById('weather-humidity-clouds').textContent = '78 % / 55 %';
+            document.getElementById('weather-uv').textContent = isWinter ? '0,4' : '3,2';
+            document.getElementById('weather-uv-label').textContent = isWinter ? 'Matala' : 'Kohtalainen';
             document.getElementById('weather-sun').textContent = isWinter ? '08:50 / 15:30' : '05:30 / 21:30';
 
             const hourlyStrip = document.getElementById('weather-hourly-strip');
@@ -2011,10 +2018,10 @@
                 const hLabel = future.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' });
                 const offset = i <= 4 ? 0 : -1;
                 items.push(`
-                    <div class="min-w-[64px] flex-1 bg-white/85 border border-sky-100/80 rounded-xl p-2 text-center shrink-0">
-                        <span class="block text-[11px] font-medium text-slate-500 tabular-nums">${hLabel}</span>
+                    <div class="min-w-[64px] flex-1 bg-white/90 dark:bg-slate-800/80 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2 text-center shrink-0">
+                        <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${hLabel}</span>
                         <span class="block text-lg my-1 select-none">${icon}</span>
-                        <span class="block text-xs font-bold text-slate-800 tabular-nums">${formatTemp(baseTemp + offset)}</span>
+                        <span class="block text-xs font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatTemp(baseTemp + offset)}</span>
                         <span class="block text-[10px] font-medium text-slate-400 tabular-nums mt-0.5">💧15%</span>
                     </div>
                 `);
@@ -2032,9 +2039,9 @@
 
             try {
                 const url = 'https://api.open-meteo.com/v1/forecast?latitude=60.158&longitude=24.878'
-                    + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
+                    + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index'
                     + '&hourly=temperature_2m,precipitation_probability,weather_code,is_day'
-                    + '&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max'
+                    + '&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max'
                     + '&wind_speed_unit=ms&timezone=Europe%2FHelsinki&forecast_days=2';
 
                 const response = await fetch(url, { signal: controller.signal });
@@ -2057,6 +2064,9 @@
                 const clouds = Math.round(current.cloud_cover);
                 const precipProb = daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : 0;
                 const precipMm = (current.precipitation || 0).toFixed(1).replace('.', ',');
+                const uvVal = typeof current.uv_index === 'number'
+                    ? current.uv_index
+                    : (daily.uv_index_max ? daily.uv_index_max[0] : 0);
 
                 const sunriseTime = daily.sunrise && daily.sunrise[0] ? daily.sunrise[0].split('T')[1] : '--:--';
                 const sunsetTime = daily.sunset && daily.sunset[0] ? daily.sunset[0].split('T')[1] : '--:--';
@@ -2066,17 +2076,17 @@
                 document.getElementById('weather-source-label').textContent = 'Sää tänään • Open-Meteo';
                 document.getElementById('weather-content').innerHTML = `
                     <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-sky-100 flex items-center justify-center text-3xl select-none shrink-0">
+                        <div class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 shadow-xs border border-sky-100 dark:border-slate-700 flex items-center justify-center text-3xl select-none shrink-0">
                             ${weatherInfo.icon}
                         </div>
                         <div>
                             <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">${temp > 0 ? '+' + temp : temp}°C</span>
-                                <span class="text-xs font-medium text-slate-500 bg-white/85 border border-sky-100 px-2 py-0.5 rounded-lg">
+                                <span class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">${temp > 0 ? '+' + temp : temp}°C</span>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-300 bg-white/90 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 px-2.5 py-0.5 rounded-lg">
                                     Tuntuu kuin ${apparent > 0 ? '+' + apparent : apparent}°C
                                 </span>
                             </div>
-                            <p class="text-sm font-semibold text-slate-700 mt-1">${weatherInfo.text}</p>
+                            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">${weatherInfo.text}</p>
                         </div>
                     </div>
                 `;
@@ -2086,8 +2096,9 @@
                 document.getElementById('weather-wind-dir').textContent = windDirText || 'Tyyntä';
                 document.getElementById('weather-precip').textContent = `${precipProb} %`;
                 document.getElementById('weather-precip-mm').textContent = `Nyt ${precipMm} mm`;
-                document.getElementById('weather-humidity').textContent = `${humidity} %`;
-                document.getElementById('weather-clouds').textContent = `${clouds} %`;
+                document.getElementById('weather-humidity-clouds').textContent = `${humidity} % / ${clouds} %`;
+                document.getElementById('weather-uv').textContent = Number(uvVal).toFixed(1).replace('.', ',');
+                document.getElementById('weather-uv-label').textContent = getUvDescription(uvVal);
                 document.getElementById('weather-sun').textContent = `${sunriseTime} / ${sunsetTime}`;
 
                 const hourlyStrip = document.getElementById('weather-hourly-strip');
@@ -2104,11 +2115,11 @@
                         const hInfo = getWeatherDescriptionAndIcon(hourly.weather_code[i], hourly.is_day ? hourly.is_day[i] : 1);
 
                         nextHoursHtml.push(`
-                            <div class="min-w-[64px] flex-1 bg-white/85 border border-sky-100/80 rounded-xl p-2 text-center shrink-0">
-                                <span class="block text-[11px] font-medium text-slate-500 tabular-nums">${hourLabel}</span>
+                            <div class="min-w-[64px] flex-1 bg-white/90 dark:bg-slate-800/80 border border-sky-100/80 dark:border-slate-700/70 rounded-2xl p-2 text-center shrink-0">
+                                <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${hourLabel}</span>
                                 <span class="block text-lg my-1 select-none" title="${hInfo.text}">${hInfo.icon}</span>
-                                <span class="block text-xs font-bold text-slate-800 tabular-nums">${hTemp}</span>
-                                <span class="block text-[10px] font-medium ${hProb >= 30 ? 'text-sky-600' : 'text-slate-400'} tabular-nums mt-0.5">
+                                <span class="block text-xs font-bold text-slate-800 dark:text-slate-100 tabular-nums">${hTemp}</span>
+                                <span class="block text-[10px] font-medium ${hProb >= 30 ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'} tabular-nums mt-0.5">
                                     💧${hProb}%
                                 </span>
                             </div>
@@ -2138,331 +2149,7 @@
         }
 
         // =====================================================================
-        // 5. KORJATUT HSL-LÄHDÖT (H1028, H1058, Lauttasaaren metroasema)
-        // =====================================================================
-        const HSL_STOP_CONFIG = {
-            H1028: {
-                code: 'H1028',
-                name: 'Lauttasaari (M) • H1028',
-                subtitle: 'Lauttasaari (M) • H1028 → Keskusta / Eira',
-                isMetro: false,
-                // Pysäkiltä H1028 lähtevät keskustan / Eiran / Punavuoren suunnan bussit
-                schedulePattern: [
-                    { line: '21', headsign: 'Eira (Kamppi)', minuteMarks: [4, 19, 34, 49] },
-                    { line: '22', headsign: 'Punavuori (Kamppi)', minuteMarks: [11, 26, 41, 56] }
-                ]
-            },
-            H1058: {
-                code: 'H1058',
-                name: 'Lauttasaari (M) • H1058',
-                subtitle: 'Lauttasaari (M) • H1058 → Vattuniemi / Katajaharju / Espoo',
-                isMetro: false,
-                // Pysäkiltä H1058 lähtevät saaren etelä-/länsiosien ja Espoon bussit
-                schedulePattern: [
-                    { line: '21', headsign: 'Vattuniemi', minuteMarks: [2, 17, 32, 47] },
-                    { line: '22', headsign: 'Katajaharju', minuteMarks: [8, 23, 38, 53] },
-                    { line: '104', headsign: 'Haukilahti', minuteMarks: [14, 44] }
-                ]
-            },
-            METRO: {
-                code: 'METRO',
-                name: 'Lauttasaaren metroasema',
-                subtitle: 'Lauttasaaren metroasema • Länsimetro (M1 & M2)',
-                isMetro: true,
-                // Lauttasaaren metroaseman säännölliset vuorovälit molempiin suuntiin
-                schedulePattern: [
-                    { line: 'M1', headsign: 'Vuosaari (Keskusta)', direction: 'EAST', minuteMarks: [1, 8, 16, 23, 31, 38, 46, 53] },
-                    { line: 'M2', headsign: 'Mellunmäki (Keskusta)', direction: 'EAST', minuteMarks: [4, 12, 19, 27, 34, 42, 49, 57] },
-                    { line: 'M1', headsign: 'Kivenlahti (Matinkylä)', direction: 'WEST', minuteMarks: [2, 10, 17, 25, 32, 40, 47, 55] },
-                    { line: 'M2', headsign: 'Tapiola (Matinkylä)', direction: 'WEST', minuteMarks: [6, 13, 21, 28, 36, 43, 51, 58] }
-                ]
-            }
-        };
-
-        function selectHslTab(tabKey) {
-            appState.hsl.activeTab = tabKey;
-            saveHslSettings();
-
-            document.querySelectorAll('.hsl-tab-btn').forEach(btn => {
-                if (btn.dataset.hslTab === tabKey) {
-                    btn.className = 'hsl-tab-btn py-2 px-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
-                } else {
-                    btn.className = 'hsl-tab-btn py-2 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-                }
-            });
-
-            const metroDirBar = document.getElementById('metro-direction-bar');
-            if (tabKey === 'METRO') {
-                metroDirBar.classList.remove('hidden');
-                metroDirBar.classList.add('flex');
-                updateMetroDirectionButtons();
-            } else {
-                metroDirBar.classList.add('hidden');
-                metroDirBar.classList.remove('flex');
-            }
-
-            const config = HSL_STOP_CONFIG[tabKey] || HSL_STOP_CONFIG.H1028;
-            document.getElementById('hsl-stop-subtitle').textContent = config.subtitle;
-
-            fetchHslDepartures(false);
-        }
-
-        function selectMetroDirection(dir) {
-            appState.hsl.metroDirection = dir;
-            saveHslSettings();
-            updateMetroDirectionButtons();
-            fetchHslDepartures(false);
-        }
-
-        function updateMetroDirectionButtons() {
-            const activeDir = appState.hsl.metroDirection || 'ALL';
-            document.querySelectorAll('.metro-dir-btn').forEach(btn => {
-                if (btn.dataset.metroDir === activeDir) {
-                    btn.className = 'metro-dir-btn flex-1 py-1.5 px-2 text-[11px] font-semibold rounded-lg bg-orange-500 text-white transition-colors cursor-pointer';
-                } else {
-                    btn.className = 'metro-dir-btn flex-1 py-1.5 px-2 text-[11px] font-semibold rounded-lg bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors cursor-pointer';
-                }
-            });
-        }
-
-        /**
-         * Luo kellonaikaan sidotut, täsmälliset HSL-lähdöt minuuttimerkintöjen perusteella,
-         * jotta ajat etenevät aidosti minuutti minuutilta eivätkä hyppää oudosti.
-         */
-        function buildClockSyncedSchedule(tabKey) {
-            const config = HSL_STOP_CONFIG[tabKey] || HSL_STOP_CONFIG.H1028;
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMin = now.getMinutes();
-            const currentSec = now.getSeconds();
-            const isNight = currentHour >= 1 && currentHour <= 4;
-
-            const departures = [];
-
-            config.schedulePattern.forEach(route => {
-                // Yöllä vuoroväli harvempi (vain tunnin tasaminuuteilla)
-                const marks = isNight
-                    ? route.minuteMarks.filter((_, i) => i % 2 === 0)
-                    : route.minuteMarks;
-
-                // Tarkistetaan kuluva tunti ja seuraava tunti
-                [0, 1].forEach(hourOffset => {
-                    marks.forEach(markMinute => {
-                        const target = new Date(now);
-                        target.setHours(currentHour + hourOffset, markMinute, 0, 0);
-
-                        const diffMs = target.getTime() - now.getTime();
-                        if (diffMs < -15000) return; // Ohitettu yli 15 s sitten
-
-                        const minutesUntil = Math.max(0, Math.round(diffMs / 60000));
-                        if (minutesUntil > 55) return;
-
-                        const timeStr = target.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' });
-                        departures.push({
-                            line: route.line,
-                            headsign: route.headsign,
-                            direction: route.direction || 'ALL',
-                            minutes: minutesUntil,
-                            timeStr,
-                            realtime: false,
-                            isMetro: config.isMetro
-                        });
-                    });
-                });
-            });
-
-            let sorted = departures.sort((a, b) => a.minutes - b.minutes || a.line.localeCompare(b.line));
-
-            if (tabKey === 'METRO' && appState.hsl.metroDirection !== 'ALL') {
-                sorted = sorted.filter(d => d.direction === appState.hsl.metroDirection);
-            }
-
-            return sorted.slice(0, 6);
-        }
-
-        function inferMetroDirectionFromHeadsign(headsign) {
-            const h = (headsign || '').toLowerCase();
-            if (h.includes('vuosaari') || h.includes('mellunmäki') || h.includes('itäkeskus') || h.includes('rautatientori') || h.includes('kamppi')) {
-                return 'EAST';
-            }
-            if (h.includes('kivenlahti') || h.includes('matinkylä') || h.includes('tapiola') || h.includes('espoonlahti')) {
-                return 'WEST';
-            }
-            return 'ALL';
-        }
-
-        async function queryDigitransitGraphQL(tabKey, apiKey) {
-            const endpoint = 'https://api.digitransit.fi/routing/v2/hsl/gtfs/v1';
-            const query = tabKey === 'METRO'
-                ? `{
-                    stations(name: "Lauttasaari") {
-                        name
-                        stoptimesWithoutPatterns(numberOfDepartures: 12) {
-                            realtimeDeparture
-                            serviceDay
-                            realtime
-                            headsign
-                            trip { route { shortName mode } }
-                        }
-                    }
-                }`
-                : `{
-                    stops(name: "${tabKey}") {
-                        code
-                        name
-                        stoptimesWithoutPatterns(numberOfDepartures: 8) {
-                            realtimeDeparture
-                            serviceDay
-                            realtime
-                            headsign
-                            trip { route { shortName mode } }
-                        }
-                    }
-                }`;
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-            try {
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'digitransit-subscription-key': apiKey
-                    },
-                    body: JSON.stringify({ query }),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
-                if (!response.ok) throw new Error(`HSL API virhe: ${response.status}`);
-                const json = await response.json();
-                if (json.errors) throw new Error(json.errors[0]?.message || 'GraphQL virhe');
-
-                const nowSec = Math.floor(Date.now() / 1000);
-                let rawStoptimes = [];
-
-                if (tabKey === 'METRO') {
-                    const stations = json.data?.stations || [];
-                    stations.forEach(st => {
-                        if (st.stoptimesWithoutPatterns) rawStoptimes.push(...st.stoptimesWithoutPatterns);
-                    });
-                } else {
-                    const stops = json.data?.stops || [];
-                    const exactStop = stops.find(s => (s.code || '').toUpperCase() === tabKey) || stops[0];
-                    rawStoptimes = exactStop?.stoptimesWithoutPatterns || [];
-                }
-
-                let mapped = rawStoptimes
-                    .map(item => {
-                        const depEpoch = item.serviceDay + item.realtimeDeparture;
-                        const diffMin = Math.max(0, Math.round((depEpoch - nowSec) / 60));
-                        const depDate = new Date(depEpoch * 1000);
-                        const timeStr = depDate.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' });
-                        const mode = item.trip?.route?.mode || '';
-                        const headsign = item.headsign || 'Määränpää';
-                        return {
-                            line: item.trip?.route?.shortName || (mode === 'SUBWAY' ? 'M' : '?'),
-                            headsign,
-                            direction: inferMetroDirectionFromHeadsign(headsign),
-                            minutes: diffMin,
-                            timeStr,
-                            realtime: Boolean(item.realtime),
-                            isMetro: mode === 'SUBWAY' || tabKey === 'METRO'
-                        };
-                    })
-                    .sort((a, b) => a.minutes - b.minutes);
-
-                if (tabKey === 'METRO' && appState.hsl.metroDirection !== 'ALL') {
-                    mapped = mapped.filter(d => d.direction === appState.hsl.metroDirection);
-                }
-
-                return mapped.slice(0, 6);
-            } catch (err) {
-                clearTimeout(timeoutId);
-                throw err;
-            }
-        }
-
-        async function fetchHslDepartures(manual = false) {
-            const tabKey = appState.hsl.activeTab || 'H1028';
-            const refreshIcon = document.getElementById('hsl-refresh-icon');
-            const modeBadge = document.getElementById('hsl-mode-badge');
-            const listEl = document.getElementById('hsl-departures-list');
-
-            if (refreshIcon) refreshIcon.classList.add('animate-spin');
-
-            const apiKey = (appState.hsl.apiKey || '').trim();
-            let departures = [];
-            let isLiveApi = false;
-
-            if (apiKey) {
-                try {
-                    const liveData = await queryDigitransitGraphQL(tabKey, apiKey);
-                    if (liveData && liveData.length > 0) {
-                        departures = liveData;
-                        isLiveApi = true;
-                    }
-                } catch (err) {
-                    console.warn('Digitransit API ei vastannut, käytetään aikatauluarviota:', err);
-                }
-            }
-
-            if (!isLiveApi) {
-                departures = buildClockSyncedSchedule(tabKey);
-            }
-
-            if (isLiveApi) {
-                modeBadge.textContent = '● Reaaliaikainen';
-                modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
-            } else {
-                modeBadge.textContent = apiKey ? 'Aikataulu (varatila)' : 'Aikatauluarvio';
-                modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700';
-            }
-
-            listEl.innerHTML = departures.map(dep => {
-                // HSL viralliset värit: metro #ff6319, bussi #007ac9
-                const lineBadgeClass = dep.isMetro
-                    ? 'bg-[#ff6319] text-white'
-                    : 'bg-[#007ac9] text-white';
-
-                const minLabel = dep.minutes <= 0 ? 'Nyt' : `${dep.minutes} min`;
-                const urgentClass = dep.minutes <= 3
-                    ? 'text-emerald-600 font-extrabold'
-                    : 'text-slate-900 font-bold';
-
-                return `
-                    <div class="flex items-center justify-between gap-3 bg-slate-50/90 hover:bg-slate-50 border border-slate-200/75 rounded-xl px-3.5 py-2.5 transition-colors">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="min-w-[44px] h-7 px-2 rounded-lg ${lineBadgeClass} text-xs font-extrabold flex items-center justify-center shrink-0 tracking-tight shadow-xs">
-                                ${escapeHtml(dep.line)}
-                            </span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-800 truncate">
-                                ${escapeHtml(dep.headsign)}
-                            </span>
-                        </div>
-                        <div class="text-right shrink-0 flex items-center gap-2">
-                            ${dep.realtime ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Reaaliaikainen GPS-ennuste"></span>' : ''}
-                            <div>
-                                <span class="text-xs sm:text-sm ${urgentClass} tabular-nums">${minLabel}</span>
-                                <span class="block text-[10px] font-medium text-slate-400 tabular-nums">${escapeHtml(dep.timeStr)}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            if (manual) {
-                showToast(`Lähdöt päivitetty (${HSL_STOP_CONFIG[tabKey]?.name || tabKey})`);
-            }
-
-            if (refreshIcon) {
-                setTimeout(() => refreshIcon.classList.remove('animate-spin'), 350);
-            }
-        }
-
-        // =====================================================================
-        // 6. PÄIVÄN RESEPTIT, RESEPTIPANKKI & OSTOSLISTA
+        // 5. PÄIVÄN RESEPTIT, RESEPTIPANKKI & OSTOSLISTA
         // =====================================================================
         function getDayOfYear() {
             const now = new Date();
@@ -2529,13 +2216,13 @@
             if (tab === 'daily') {
                 dailyView.classList.remove('hidden');
                 allView.classList.add('hidden');
-                dailyBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
-                allBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                dailyBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                allBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
             } else {
                 dailyView.classList.add('hidden');
                 allView.classList.remove('hidden');
-                allBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
-                dailyBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                allBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                dailyBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
                 renderRecipeBrowser();
             }
         }
@@ -2544,9 +2231,9 @@
             appState.recipeFilter = filter;
             document.querySelectorAll('.recipe-filter-btn').forEach(btn => {
                 if (btn.dataset.filter === filter) {
-                    btn.className = 'recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 text-white transition-colors cursor-pointer';
+                    btn.className = 'recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 transition-colors cursor-pointer';
                 } else {
-                    btn.className = 'recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer';
+                    btn.className = 'recipe-filter-btn px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer';
                 }
             });
             renderRecipeBrowser();
@@ -2558,7 +2245,9 @@
             const listEl = document.getElementById('recipe-browser-list');
 
             const filtered = getAllRecipes().filter(recipe => {
-                const matchesCategory = filter === 'all' || recipe.category === filter;
+                const matchesCategory = filter === 'all'
+                    || (filter === 'omat' && recipe.isCustom)
+                    || recipe.category === filter;
                 const inTitle = recipe.title.toLowerCase().includes(query);
                 const inDesc = recipe.desc.toLowerCase().includes(query);
                 const inIngredients = recipe.ingredients.some(ing => ing.toLowerCase().includes(query));
@@ -2567,8 +2256,8 @@
 
             if (filtered.length === 0) {
                 listEl.innerHTML = `
-                    <div class="col-span-full text-center py-8 text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                        Hakusanalla ei löytynyt reseptejä.
+                    <div class="col-span-full text-center py-8 text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                        ${filter === 'omat' ? 'Et ole vielä lisännyt omia reseptejä.' : 'Hakusanalla ei löytynyt reseptejä.'}
                     </div>
                 `;
                 return;
@@ -2576,14 +2265,16 @@
 
             listEl.innerHTML = filtered.map(recipe => {
                 const isFood = recipe.category === 'ruoka';
-                const badgeClass = isFood ? 'bg-amber-100/80 text-amber-800' : 'bg-rose-100/80 text-rose-800';
+                const badgeClass = isFood
+                    ? 'bg-amber-100/80 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                    : 'bg-rose-100/80 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300';
                 const badgeLabel = isFood ? '🍲 Ruoka' : '🥐 Leivonnainen';
                 const customTag = recipe.isCustom
-                    ? `<span class="text-[10px] font-semibold bg-sage-100 text-sage-700 px-1.5 py-0.5 rounded">Oma</span>`
+                    ? `<span class="text-[10px] font-semibold bg-sage-100 dark:bg-emerald-500/20 text-sage-700 dark:text-emerald-300 px-1.5 py-0.5 rounded">Oma</span>`
                     : '';
 
                 return `
-                    <div data-recipe-id="${escapeHtml(recipe.id)}" onclick="openRecipeDetail(this.dataset.recipeId)" class="cursor-pointer bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-slate-300 rounded-xl p-3.5 transition-all flex flex-col justify-between group">
+                    <div data-recipe-id="${escapeHtml(recipe.id)}" onclick="openRecipeDetail(this.dataset.recipeId)" class="cursor-pointer bg-slate-50/80 hover:bg-white dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 rounded-2xl p-3.5 transition-all flex flex-col justify-between group">
                         <div>
                             <div class="flex items-center justify-between gap-1.5 mb-1.5">
                                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${badgeClass}">${badgeLabel}</span>
@@ -2592,8 +2283,8 @@
                                     <span class="text-[11px] text-slate-400">⏱ ${escapeHtml(recipe.time)}</span>
                                 </div>
                             </div>
-                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-sage-700 transition-colors mb-1">${escapeHtml(recipe.title)}</h4>
-                            <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(recipe.desc)}</p>
+                            <h4 class="font-display text-sm font-bold text-slate-900 dark:text-white group-hover:text-sage-700 dark:group-hover:text-emerald-300 transition-colors mb-1">${escapeHtml(recipe.title)}</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(recipe.desc)}</p>
                         </div>
                     </div>
                 `;
@@ -2608,8 +2299,8 @@
             const badgeEl = document.getElementById('modal-recipe-badge');
             badgeEl.textContent = isFood ? '🍲 Ruoka' : '🥐 Leivonnainen';
             badgeEl.className = isFood
-                ? 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800'
-                : 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800';
+                ? 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                : 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300';
 
             document.getElementById('modal-recipe-time').textContent = `⏱ ${recipe.time}`;
             document.getElementById('modal-recipe-servings').textContent = `• ${recipe.servings || '4 annosta'}`;
@@ -2688,7 +2379,7 @@
             showToast('Oma resepti poistettu');
         }
 
-        // --- Ostoslistan toiminnot ---
+        // --- Ostoslista ---
         function addRecipeIngredientsToShoppingList(recipe) {
             if (!recipe || !Array.isArray(recipe.ingredients)) return;
             recipe.ingredients.forEach((ing, idx) => {
@@ -2762,9 +2453,7 @@
             const uncheckedCount = items.filter(i => !i.checked).length;
 
             const badgeEl = document.getElementById('shopping-count-badge');
-            if (badgeEl) {
-                badgeEl.textContent = uncheckedCount;
-            }
+            if (badgeEl) badgeEl.textContent = uncheckedCount;
 
             const subtitleEl = document.getElementById('shopping-modal-subtitle');
             if (subtitleEl) {
@@ -2778,8 +2467,8 @@
 
             if (items.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-8 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                        <p class="text-xs text-slate-500">Ostoslista on tyhjä.</p>
+                    <div class="text-center py-8 px-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Ostoslista on tyhjä.</p>
                         <p class="text-[11px] text-slate-400 mt-0.5">Lisää tuotteita yllä tai reseptin ohjeesta!</p>
                     </div>
                 `;
@@ -2787,13 +2476,13 @@
             }
 
             container.innerHTML = items.map(item => `
-                <div class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl border ${item.checked ? 'bg-slate-50 border-slate-100 opacity-65' : 'bg-white border-slate-200/80'}">
+                <div class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl border ${item.checked ? 'bg-slate-50 dark:bg-slate-800/40 border-slate-100 dark:border-slate-800 opacity-65' : 'bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700'}">
                     <button type="button" data-shop-id="${escapeHtml(item.id)}" onclick="toggleShoppingItem(this.dataset.shopId)" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer">
-                        <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${item.checked ? 'bg-amber-600 border-amber-600 text-white' : 'bg-white border-slate-300'}">
+                        <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${item.checked ? 'bg-amber-600 border-amber-600 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'}">
                             ${item.checked ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                         </span>
                         <div class="min-w-0">
-                            <span class="block text-xs sm:text-sm font-medium truncate ${item.checked ? 'line-through text-slate-400' : 'text-slate-800'}">
+                            <span class="block text-xs sm:text-sm font-medium truncate ${item.checked ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">
                                 ${escapeHtml(item.text)}
                             </span>
                             ${item.source ? `<span class="block text-[10px] text-slate-400 truncate">${escapeHtml(item.source)}</span>` : ''}
@@ -2809,13 +2498,25 @@
         }
 
         // =====================================================================
-        // 7. OMA RAHATILANNE (Käyttötili & Säästötili + Tapahtumahistoria)
+        // 6. OMA RAHATILANNE (Käyttötili & Säästötili + Tapahtumahistoria)
         // =====================================================================
         function formatEuro(amount) {
             return new Intl.NumberFormat('fi-FI', {
                 style: 'currency',
                 currency: 'EUR'
             }).format(amount);
+        }
+
+        function setTransactionFilter(filter) {
+            appState.transactionFilter = filter;
+            document.querySelectorAll('.tx-filter-btn').forEach(btn => {
+                if (btn.dataset.txFilter === filter) {
+                    btn.className = 'tx-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'tx-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer';
+                }
+            });
+            renderFinance();
         }
 
         function renderFinance() {
@@ -2829,36 +2530,46 @@
 
             const listEl = document.getElementById('transactions-list');
             const clearBtn = document.getElementById('clear-transactions-btn');
-            const txs = appState.finance.transactions || [];
+            const allTxs = appState.finance.transactions || [];
+            const filter = appState.transactionFilter || 'all';
+            const txs = filter === 'all'
+                ? allTxs
+                : allTxs.filter(t => t.account === filter);
+
+            if (allTxs.length === 0) {
+                clearBtn.classList.add('hidden');
+            } else {
+                clearBtn.classList.remove('hidden');
+            }
 
             if (txs.length === 0) {
-                clearBtn.classList.add('hidden');
                 listEl.innerHTML = `
-                    <div class="text-center py-6 px-3 bg-slate-50/70 rounded-xl border border-dashed border-slate-200">
-                        <p class="text-xs text-slate-500">Ei vielä kirjattuja tilimuutoksia.</p>
+                    <div class="text-center py-6 px-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            ${allTxs.length === 0 ? 'Ei vielä kirjattuja tilimuutoksia.' : 'Ei tapahtumia valitulle tilille.'}
+                        </p>
                         <p class="text-[11px] text-slate-400 mt-0.5">Napauta Käyttötiliä tai Säästötiliä kirjataksesi tulon tai menon.</p>
                     </div>
                 `;
                 return;
             }
 
-            clearBtn.classList.remove('hidden');
             listEl.innerHTML = txs.map(tx => {
                 const isPositive = tx.delta >= 0;
                 const signStr = isPositive ? '+' : '';
-                const amountColor = isPositive ? 'text-emerald-600' : 'text-rose-600';
+                const amountColor = isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
                 const accountBadge = tx.account === 'kayttotili'
-                    ? '<span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded">Käyttötili</span>'
-                    : '<span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">Säästötili</span>';
+                    ? '<span class="text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded">Käyttötili</span>'
+                    : '<span class="text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 px-1.5 py-0.5 rounded">Säästötili</span>';
 
                 return `
-                    <div class="group bg-slate-50/80 hover:bg-slate-50 border border-slate-200/70 rounded-xl p-3 flex items-center justify-between gap-3 transition-colors">
+                    <div class="group bg-slate-50/80 hover:bg-slate-50 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl p-3 flex items-center justify-between gap-3 transition-colors">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 mb-0.5">
                                 ${accountBadge}
                                 <span class="text-[11px] text-slate-400">${escapeHtml(tx.date)}</span>
                             </div>
-                            <p class="text-xs sm:text-sm font-medium text-slate-800 truncate" title="${escapeHtml(tx.reason)}">
+                            <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 truncate" title="${escapeHtml(tx.reason)}">
                                 ${escapeHtml(tx.reason)}
                             </p>
                         </div>
@@ -2909,13 +2620,13 @@
             const exactGroup = document.getElementById('exact-input-group');
 
             if (mode === 'delta') {
-                deltaBtn.className = 'py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
-                exactBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                deltaBtn.className = 'py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                exactBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
                 deltaGroup.classList.remove('hidden');
                 exactGroup.classList.add('hidden');
             } else {
-                exactBtn.className = 'py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
-                deltaBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                exactBtn.className = 'py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                deltaBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
                 exactGroup.classList.remove('hidden');
                 deltaGroup.classList.add('hidden');
             }
@@ -2929,10 +2640,10 @@
 
             if (sign === -1) {
                 minusBtn.className = 'px-3.5 py-2 text-sm font-bold bg-rose-500 text-white transition-colors cursor-pointer';
-                plusBtn.className = 'px-3.5 py-2 text-sm font-bold bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer';
+                plusBtn.className = 'px-3.5 py-2 text-sm font-bold bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer';
             } else {
                 plusBtn.className = 'px-3.5 py-2 text-sm font-bold bg-emerald-600 text-white transition-colors cursor-pointer';
-                minusBtn.className = 'px-3.5 py-2 text-sm font-bold bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer';
+                minusBtn.className = 'px-3.5 py-2 text-sm font-bold bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer';
             }
             updateBalancePreview();
         }
@@ -2973,8 +2684,8 @@
             const signPrefix = delta > 0 ? '+' : '';
             diffEl.textContent = `${signPrefix}${formatEuro(delta)}`;
             diffEl.className = delta > 0
-                ? 'text-emerald-600 font-bold'
-                : (delta < 0 ? 'text-rose-600 font-bold' : 'text-slate-800');
+                ? 'text-emerald-600 dark:text-emerald-400 font-bold'
+                : (delta < 0 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-800 dark:text-white');
 
             newBalEl.textContent = formatEuro(newBalance);
 
@@ -3039,23 +2750,23 @@
                 saveFinance();
                 renderFinance();
                 btn.dataset.confirming = 'false';
-                btn.textContent = 'Tyhjennä historia';
+                btn.textContent = 'Tyhjennä';
                 showToast('Tapahtumahistoria tyhjennetty');
             } else {
                 btn.dataset.confirming = 'true';
-                btn.textContent = 'Vahvista tyhjennys?';
+                btn.textContent = 'Vahvista?';
                 btn.classList.add('text-rose-600', 'font-semibold');
                 clearTimeout(clearConfirmTimeout);
                 clearConfirmTimeout = setTimeout(() => {
                     btn.dataset.confirming = 'false';
-                    btn.textContent = 'Tyhjennä historia';
+                    btn.textContent = 'Tyhjennä';
                     btn.classList.remove('text-rose-600', 'font-semibold');
                 }, 3500);
             }
         }
 
         // =====================================================================
-        // 8. PÄIVÄN RUTIINIT (Habit Tracker)
+        // 7. PÄIVÄN RUTIINIT (Habit Tracker)
         // =====================================================================
         function syncHabitsForToday() {
             const today = getTodayDateString();
@@ -3137,8 +2848,8 @@
 
             if (totalCount === 0) {
                 listEl.innerHTML = `
-                    <div class="text-center py-6 px-4 bg-slate-50/70 rounded-xl border border-dashed border-slate-200">
-                        <p class="text-xs text-slate-500">Ei vielä päivittäisiä rutiineja.</p>
+                    <div class="text-center py-6 px-4 bg-slate-50/70 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Ei vielä päivittäisiä rutiineja.</p>
                         <p class="text-[11px] text-slate-400 mt-0.5">Lisää yllä olevasta kentästä ensimmäinen rutiini!</p>
                     </div>
                 `;
@@ -3150,18 +2861,18 @@
                 const streakCount = habit.streak || 0;
 
                 return `
-                    <div class="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-all ${isDoneToday ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-slate-50/80 hover:bg-slate-50 border-slate-200/70'}">
+                    <div class="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border transition-all ${isDoneToday ? 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-800/60' : 'bg-slate-50/80 hover:bg-slate-50 dark:bg-slate-800/60 dark:hover:bg-slate-800 border-slate-200/70 dark:border-slate-700/70'}">
                         <button type="button" data-habit-id="${escapeHtml(habit.id)}" onclick="toggleHabit(this.dataset.habitId)" class="flex items-center gap-3 text-left flex-1 min-w-0 cursor-pointer">
-                            <span class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${isDoneToday ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300 group-hover:border-sage-600'}">
+                            <span class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${isDoneToday ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 group-hover:border-sage-600'}">
                                 ${isDoneToday ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                             </span>
-                            <span class="text-xs sm:text-sm font-medium truncate ${isDoneToday ? 'line-through text-slate-500' : 'text-slate-800'}">
+                            <span class="text-xs sm:text-sm font-medium truncate ${isDoneToday ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-100'}">
                                 ${escapeHtml(habit.title)}
                             </span>
                         </button>
 
                         <div class="flex items-center gap-2 shrink-0">
-                            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg ${streakCount > 0 ? 'bg-orange-100/80 text-orange-700' : 'bg-slate-100 text-slate-400'}" title="Peräkkäiset päivät">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg ${streakCount > 0 ? 'bg-orange-100/80 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'}" title="Peräkkäiset päivät">
                                 🔥 ${streakCount} pv
                             </span>
                             <button type="button" data-habit-id="${escapeHtml(habit.id)}" onclick="deleteHabit(this.dataset.habitId)" title="Poista rutiini" class="opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-rose-600 rounded-lg transition-all cursor-pointer">
@@ -3176,27 +2887,27 @@
         }
 
         // =====================================================================
-        // 9. MUISTILAPUT (Keltainen, sininen, vihreä, pinkki)
+        // 8. MUISTILAPUT (5 väriä + kiinnitys + yliviivaus)
         // =====================================================================
         const NOTE_COLOR_STYLES = {
-            yellow: 'bg-amber-50/95 border-amber-200/85 text-slate-800',
-            blue: 'bg-sky-50/90 border-sky-200/85 text-slate-800',
-            green: 'bg-emerald-50/90 border-emerald-200/85 text-slate-800',
-            pink: 'bg-pink-50/90 border-pink-200/85 text-slate-800',
-            // Yhteensopivuus vanhojen avainten kanssa
-            sand: 'bg-amber-50/95 border-amber-200/85 text-slate-800',
-            sky: 'bg-sky-50/90 border-sky-200/85 text-slate-800',
-            sage: 'bg-emerald-50/90 border-emerald-200/85 text-slate-800',
-            rose: 'bg-pink-50/90 border-pink-200/85 text-slate-800'
+            yellow: 'bg-amber-50/95 dark:bg-amber-950/30 border-amber-200/85 dark:border-amber-700/40',
+            mint: 'bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-200/85 dark:border-emerald-700/40',
+            sky: 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-200/85 dark:border-sky-700/40',
+            peach: 'bg-orange-50/90 dark:bg-orange-950/30 border-orange-200/85 dark:border-orange-700/40',
+            lavender: 'bg-violet-50/90 dark:bg-violet-950/30 border-violet-200/85 dark:border-violet-700/40',
+            // Vanhojen väriavainten tuki
+            green: 'bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-200/85 dark:border-emerald-700/40',
+            blue: 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-200/85 dark:border-sky-700/40',
+            pink: 'bg-pink-50/90 dark:bg-pink-950/30 border-pink-200/85 dark:border-pink-700/40'
         };
 
         function selectNoteColor(color) {
             appState.selectedNoteColor = color;
             document.querySelectorAll('.note-color-btn').forEach(btn => {
                 if (btn.dataset.color === color) {
-                    btn.classList.add('border-2', 'border-slate-800', 'scale-110');
+                    btn.classList.add('border-2', 'border-slate-800', 'dark:border-white', 'scale-110');
                 } else {
-                    btn.classList.remove('border-2', 'border-slate-800', 'scale-110');
+                    btn.classList.remove('border-2', 'border-slate-800', 'dark:border-white', 'scale-110');
                 }
             });
         }
@@ -3212,6 +2923,7 @@
                 title,
                 body,
                 color: appState.selectedNoteColor || 'yellow',
+                pinned: false,
                 done: false,
                 createdAt: new Date().toISOString()
             };
@@ -3223,6 +2935,15 @@
             document.getElementById('note-title-input').value = '';
             document.getElementById('note-body-input').value = '';
             showToast('Muistilappu lisätty');
+        }
+
+        function toggleNotePin(noteId) {
+            const note = appState.notes.find(n => n.id === noteId);
+            if (!note) return;
+            note.pinned = !note.pinned;
+            saveNotes();
+            renderNotes();
+            showToast(note.pinned ? 'Muistilappu kiinnitetty ylös' : 'Kiinnitys poistettu');
         }
 
         function toggleNoteDone(noteId) {
@@ -3266,14 +2987,17 @@
         function renderNotes() {
             const grid = document.getElementById('notes-grid');
             const countEl = document.getElementById('notes-count');
-            const notes = appState.notes || [];
+            const notes = [...(appState.notes || [])].sort((a, b) => {
+                if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+                return 0;
+            });
 
             countEl.textContent = notes.length === 1 ? '1 lappu' : `${notes.length} lappua`;
 
             if (notes.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full text-center py-8 px-4 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">
-                        <p class="text-sm text-slate-500">Ei vielä muistilappuja.</p>
+                    <div class="col-span-full text-center py-8 px-4 bg-slate-50/70 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Ei vielä muistilappuja.</p>
                         <p class="text-xs text-slate-400 mt-1">Kirjoita yllä olevaan kenttään ensimmäinen muistiinpanosi!</p>
                     </div>
                 `;
@@ -3284,30 +3008,39 @@
                 const colorStyle = NOTE_COLOR_STYLES[note.color] || NOTE_COLOR_STYLES.yellow;
                 const doneTextClass = note.done ? 'line-through opacity-55' : '';
                 const dateFormatted = new Date(note.createdAt).toLocaleDateString('fi-FI', { day: 'numeric', month: 'numeric' });
+                const pinBtnClass = note.pinned
+                    ? 'text-amber-600 dark:text-amber-400 bg-amber-500/15'
+                    : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5';
 
                 return `
                     <div class="rounded-2xl border p-4 flex flex-col justify-between transition-all ${colorStyle} ${note.done ? 'opacity-75' : ''}">
                         <div>
                             <div class="flex items-start justify-between gap-2 mb-1.5">
                                 <button type="button" data-note-id="${escapeHtml(note.id)}" onclick="toggleNoteDone(this.dataset.noteId)" class="flex items-start gap-2 text-left group flex-1 min-w-0 cursor-pointer">
-                                    <span class="mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${note.done ? 'bg-slate-800 border-slate-800 text-white' : 'bg-white/80 border-slate-400/70 group-hover:border-slate-700'}">
+                                    <span class="mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${note.done ? 'bg-slate-800 dark:bg-slate-200 border-slate-800 dark:border-slate-200 text-white dark:text-slate-900' : 'bg-white/80 dark:bg-slate-900/80 border-slate-400/70 group-hover:border-slate-700'}">
                                         ${note.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                                     </span>
-                                    ${note.title ? `<h4 class="text-sm font-bold text-slate-900 leading-snug break-words ${doneTextClass}">${escapeHtml(note.title)}</h4>` : '<span class="text-xs text-slate-400 italic">Muistilappu</span>'}
+                                    ${note.title ? `<h4 class="font-display text-sm font-bold text-slate-900 dark:text-white leading-snug break-words ${doneTextClass}">${escapeHtml(note.title)}</h4>` : '<span class="text-xs text-slate-400 italic">Muistilappu</span>'}
+                                </button>
+
+                                <button type="button" data-note-id="${escapeHtml(note.id)}" onclick="toggleNotePin(this.dataset.noteId)" title="${note.pinned ? 'Poista kiinnitys' : 'Kiinnitä ylös'}" class="p-1 rounded-lg transition-colors shrink-0 cursor-pointer ${pinBtnClass}">
+                                    <svg class="w-3.5 h-3.5" fill="${note.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                                    </svg>
                                 </button>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line break-words leading-relaxed pl-6 ${doneTextClass}">${escapeHtml(note.body)}</p>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line break-words leading-relaxed pl-6 ${doneTextClass}">${escapeHtml(note.body)}</p>
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 mt-3 border-t border-black/5 pl-6">
+                        <div class="flex items-center justify-between pt-3 mt-3 border-t border-black/5 dark:border-white/10 pl-6">
                             <span class="text-[11px] text-slate-400">${dateFormatted}</span>
                             <div class="flex items-center gap-1">
-                                <button type="button" data-note-id="${escapeHtml(note.id)}" onclick="openEditNoteModal(this.dataset.noteId)" title="Muokkaa" class="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-black/5 rounded-lg transition-colors cursor-pointer">
+                                <button type="button" data-note-id="${escapeHtml(note.id)}" onclick="openEditNoteModal(this.dataset.noteId)" title="Muokkaa" class="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-lg transition-colors cursor-pointer">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                     </svg>
                                 </button>
-                                <button type="button" data-note-id="${escapeHtml(note.id)}" onclick="deleteNote(this.dataset.noteId)" title="Poista" class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer">
+                                <button type="button" data-note-id="${escapeHtml(note.id)}" onclick="deleteNote(this.dataset.noteId)" title="Poista" class="p-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                     </svg>
@@ -3320,42 +3053,21 @@
         }
 
         // =====================================================================
-        // 10. ASETUKSET, API-AVAIN & JSON-VARMUUSKOPIOINTI
+        // 9. ASETUKSET & JSON-VARMUUSKOPIOINTI
         // =====================================================================
         function openSettingsModal() {
-            document.getElementById('hsl-api-key-input').value = appState.hsl.apiKey || '';
             openModal('settings-modal');
-        }
-
-        function saveHslApiKey(event) {
-            event.preventDefault();
-            appState.hsl.apiKey = document.getElementById('hsl-api-key-input').value.trim();
-            saveHslSettings();
-            closeModal('settings-modal');
-            fetchHslDepartures(true);
-        }
-
-        function clearHslApiKey() {
-            appState.hsl.apiKey = '';
-            document.getElementById('hsl-api-key-input').value = '';
-            saveHslSettings();
-            closeModal('settings-modal');
-            fetchHslDepartures(true);
         }
 
         function exportBackupJson() {
             const backupData = {
                 exportedAt: new Date().toISOString(),
-                version: 1,
+                version: 2,
                 finance: appState.finance,
                 notes: appState.notes,
                 customRecipes: appState.customRecipes,
                 habits: appState.habits,
-                shoppingList: appState.shoppingList,
-                hsl: {
-                    activeTab: appState.hsl.activeTab,
-                    metroDirection: appState.hsl.metroDirection
-                }
+                shoppingList: appState.shoppingList
             };
 
             const jsonStr = JSON.stringify(backupData, null, 2);
@@ -3364,7 +3076,7 @@
 
             const a = document.createElement('a');
             a.href = url;
-            a.download = `arjen-kojelauta-varmuuskopio-${getTodayDateString()}.json`;
+            a.download = `oma-kojelauta-varmuuskopio-${getTodayDateString()}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -3426,7 +3138,7 @@
         }
 
         // =====================================================================
-        // 11. MODAALIT & APUFUNKTIOT
+        // 10. MODAALIT & APUFUNKTIOT
         // =====================================================================
         function openModal(id) {
             const modal = document.getElementById(id);
@@ -3446,9 +3158,9 @@
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = 'bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg animate-fade-in flex items-center gap-2';
+            toast.className = 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700/60 text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg animate-fade-in flex items-center gap-2';
             toast.innerHTML = `
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span>${escapeHtml(message)}</span>
             `;
             container.appendChild(toast);
@@ -3470,7 +3182,7 @@
         }
 
         // =====================================================================
-        // 12. KÄYNNISTYS
+        // 11. KÄYNNISTYS
         // =====================================================================
         document.addEventListener('DOMContentLoaded', () => {
             try {
@@ -3507,9 +3219,6 @@
                 renderHabits();
                 renderNotes();
                 renderShoppingList();
-
-                selectHslTab(appState.hsl.activeTab || 'H1028');
-                setInterval(() => fetchHslDepartures(false), 30000);
 
                 fetchWeather(false);
             } catch (err) {
